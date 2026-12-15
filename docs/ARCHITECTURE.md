@@ -11,6 +11,7 @@ site.css                   the design system: tokens, components, layouts
 fonts/                     self-hosted WOFF2 (SIL Open Font License)
 img/                       project screenshots (yours) and img/photo/ (licensed stadium photos)
 tools/photos.py            turns a source photo into AVIF + WebP at up to 3 widths
+tools/night.py             turns the daytime drone photo into the night view in the hero
 tools/covers.py            draws pictures for projects with no screen of their own, from README figures
 site.js                    floodlight switch, pitch, role filter, skill picker; the page works without it
 tools/check.py             link, image and page checks (run in CI)
@@ -41,14 +42,14 @@ page. Python's standard library is enough (`json`, `html`, `pathlib`).
 | `--night-line` | `#363d41` | Rules on night |
 | `--ivory` | `#ede8dc` | Text on night |
 | `--dim` | `#a8afb2` | Secondary text on night (8:1) |
-| `--concourse` | `#efece5` | Light ground for reading: writing, case-study bodies, project panel |
+| `--concourse` | `#efece5` | Light ground for reading: journey, writing, case-study bodies, project panel |
 | `--ink` | `#17191b` | Text on concourse |
 | `--muted` | `#545b5f` | Secondary text on concourse (6.4:1) |
 | `--rule` | `#cfcabd` | Rules on concourse |
 | `--champagne` | `#cdb57e` | Links and actions on night (9:1) |
 | `--champagne-ink` | `#735d22` | Links on concourse (5.6:1) |
 | `--grass`, `--turf`, `--turf-2` | `#10331d`, `#2f7a35`, `#388a3d` | Work section and software case studies; the pitch |
-| `--clay` | `#9c3a20` | Journey (the orange steps), testing case studies |
+| `--clay` | `#9c3a20` | Testing: markers on the pitch and case studies |
 | `--seat`, `--seat-deep` | `#17357f`, `#102658` | Skills (the blue seats), data case studies |
 | `--lime` | `#c6ea5a` | The selected project and its connections |
 | `--pitch-ink` | `#2a6a44` | "After" values in results tables only |
@@ -66,8 +67,11 @@ Scale (rem): 0.875 small, 1.0625 body, 1.25 lead, 1.5 h3, `clamp(2.5, 1.6 + 3vw,
 **Spacing.** 0.5, 1, 1.5, 2.5, 4, `clamp(4.5, 3 + 5vw, 7.5)` rem. One content width (`--wrap`,
 84rem with 1.25–3rem gutters) so left and right edges line up on every section.
 
-**Images.** Each home section has its own stadium photo in colour: lights, steps, stand, facade,
+**Images.** Each home section has its own photo in colour: stadium, cibeles, stand, corner,
 tunnel. Every project has a picture: a real screenshot or chart, or one drawn by `tools/covers.py`.
+
+**Trophy cabinet.** `trophies` in `site.json`: only results that a transcript or a project README backs.
+The cups are drawn in `build.py` (`CUPS`); no real trophy or crest is copied.
 
 **Motion.** The entrance photo comes up from dark in 1.4 s. Everything else answers the visitor:
 picking a project draws its connections, years grow as you scroll to them. `prefers-reduced-motion`

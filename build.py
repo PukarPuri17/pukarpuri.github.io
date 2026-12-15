@@ -74,7 +74,7 @@ def footer():
     authors = sorted({(p['author'].split(',')[0], p['license']) for p in SITE['photos']})
     who = ', '.join(f'{t(n)} ({l})' for n, l in authors)
     return (f'<footer class="foot"><div class="wrap foot-in"><p>&copy; {YEAR} {t(SITE["name"])}</p>'
-            f'<p>Stadium photographs by {who}, adapted. <a href="/credits.html">Photo credits and licences</a></p></div></footer>')
+            f'<p>Photographs by {who}, adapted. <a href="/credits.html">Photo credits and licences</a></p></div></footer>')
 
 
 def page(path, title, description, body, current_role=None):
@@ -164,6 +164,25 @@ def pitch():
     <p class="sr" role="status"></p>'''
 
 
+CUPS = {  # drawn for this site; url(#gold) is the gradient in cabinet()
+    'cup': '<path d="M34 26C8 22 10 60 42 62M86 26c26-4 24 34-8 36" fill="none" stroke="url(#gold)" stroke-width="6"/>'
+           '<path d="M32 12h56v30c0 28-12 42-28 42S32 70 32 42z"/><path d="M55 82h10v20H55zM44 102h32l6 12H38z"/>',
+    'plate': '<circle cx="60" cy="56" r="46"/><circle cx="60" cy="56" r="33" fill="none" stroke="#7a5a14" stroke-width="2.5"/>'
+             '<path d="M60 34l6.5 13.500 14.500 2-10.500 10.500 2.500 15L60 68l-13 7 2.500-15L39 49.500l14.500-2z" fill="#7a5a14"/><path d="M42 102h36l6 12H36z"/>',
+    'star': '<path d="M60 4l9 18 20 3-14.500 14 3.500 20L60 49.500 42 59l3.500-20L31 25l20-3z"/><path d="M54 56h12l5 46H49zM42 102h36l6 12H36z"/>',
+}
+
+
+def cabinet():
+    items = ''
+    for x in SITE['trophies']:
+        won = f'<a href="/work/{x["project"]}.html">{t(x["won"])}</a>' if 'project' in x else t(x['won'])
+        items += (f'<li><svg viewBox="0 0 120 132" aria-hidden="true"><g fill="url(#gold)">{CUPS[x["cup"]]}</g><path d="M28 114h64v16H28z" fill="#2a2018"/></svg>'
+                  f'<div class="plaque"><h3>{won}</h3><p>{t(x["what"])}</p></div></li>')
+    return ('<svg class="sr" aria-hidden="true"><linearGradient id="gold" x1="0" x2="1" y2=".3"><stop stop-color="#8f6a1c"/><stop offset=".3" stop-color="#ffe9a8"/>'
+            f'<stop offset=".5" stop-color="#d9a93a"/><stop offset=".75" stop-color="#f6d77c"/><stop offset="1" stop-color="#7d5a14"/></linearGradient></svg><ul class="shelves">{items}</ul>')
+
+
 def skills():
     groups = ''
     for g in SITE['skills']:
@@ -214,7 +233,7 @@ def home():
     writing = ''.join(f'<li><h3>{link(w["title"], w["url"])}</h3><p class="kind">{t(w["kind"])}, {t(BY_SLUG[w["project"]]["title"])}</p>'
                       f'<p>{t(w["text"])}</p></li>' for w in SITE['writing'])
     body = f'''<section class="entrance night" aria-labelledby="name-h">
-  <div class="entrance-photo" aria-hidden="true">{photo('lights', priority=True)}</div>
+  <div class="entrance-photo" aria-hidden="true">{photo('stadium', priority=True)}</div>
   <div class="wrap entrance-in">
     <div class="entrance-main">
       <h1 id="name-h" class="name"><span>{t(first)}</span> <span>{t(last)}</span></h1>
@@ -233,16 +252,19 @@ def home():
     {pitch()}
   </div>
 </section>
-<section id="journey" class="climb" aria-labelledby="journey-h">
-  <div class="climb-photo" aria-hidden="true">{photo('steps', sizes='(max-width: 52rem) 100vw, 45vw')}</div>
+<section id="journey" class="climb concourse" aria-labelledby="journey-h">
+  <div class="climb-photo" aria-hidden="true">{photo('cibeles', sizes='130vw')}</div>
   <div class="climb-in"><h2 id="journey-h">Journey</h2><ol class="journey">{journey}</ol><p class="aside">{t(SITE["journey_note"])}</p></div>
+</section>
+<section class="cabinet" aria-labelledby="cabinet-h">
+  <div class="wrap"><h2 id="cabinet-h">Trophy cabinet</h2>{cabinet()}</div>
 </section>
 <section id="skills" class="stand" aria-labelledby="skills-h">
   <div class="stand-photo" aria-hidden="true">{photo('stand')}</div>
   <div class="wrap"><h2 id="skills-h">Skills</h2><div class="stand-in">{skills()}</div></div>
 </section>
 <section id="writing" class="press concourse" aria-labelledby="writing-h">
-  <div class="wrap press-in"><div><h2 id="writing-h">Writing</h2><div class="press-photo" aria-hidden="true">{photo('facade', sizes='(max-width: 52rem) 100vw, 40vw')}</div></div><ul class="writing">{writing}</ul></div>
+  <div class="wrap press-in"><div><h2 id="writing-h">Writing</h2><div class="press-photo" aria-hidden="true">{photo('corner', sizes='(max-width: 52rem) 100vw, 60vw')}</div></div><ul class="writing">{writing}</ul></div>
 </section>
 {exit_section()}'''
     return page('index.html', SITE['title'], SITE['description'], body)
@@ -334,7 +356,7 @@ def credits_page():
   <div><dt>Changes</dt><dd>{t(p["changes"])}</dd></div></dl></li>''' for p in SITE['photos'])
     body = f'''<section class="case-head night" aria-labelledby="credits-h">
   <div class="wrap"><h1 id="credits-h">Photo credits and licences</h1>
-  <p class="lead">The stadium photographs come from Wikimedia Commons under Creative Commons licences. Each is cropped or colour-adjusted for this site, which has no connection to the stadium or its club.</p></div>
+  <p class="lead">The photographs come from Wikimedia Commons and Unsplash under free licences. Each is changed for this site as listed below. The night view on the home page is a daytime photograph with the lights added. This site has no connection to the stadium or its club.</p></div>
 </section>
 <div class="concourse case-body"><div class="wrap">
   <ul class="credits">{rows}</ul>
@@ -362,6 +384,8 @@ def build():
         pages[f'work/{p["slug"]}.html'] = case_page(p, i)
     for slug, r in SITE['roles'].items():
         pages[f'{slug}.html'] = role_page(slug, r)
+    for x in SITE['trophies']:
+        assert x.get('project', 'redis') in BY_SLUG, f'trophies: unknown project {x["project"]}'
     for w in SITE['writing']:
         assert w['project'] in BY_SLUG, f'writing: unknown project {w["project"]}'
     urls = ''.join(f'<url><loc>{SITE["url"]}{"" if k == "index.html" else k}</loc></url>' for k in pages if k != '404.html')

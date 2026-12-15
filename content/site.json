@@ -44,6 +44,14 @@
      "text": "Entry-level software, data, QA or IT support roles, anywhere in the U.S."}
   ],
   "journey_note": "I also worked in campus dining alongside classes, from January 2023 to August 2026, and was promoted to student supervisor.",
+  "trophies": [
+    {"cup": "cup", "won": "B.S.", "what": "Computer Science, St. Cloud State University, December 2026"},
+    {"cup": "plate", "won": "3 times", "what": "on the Dean's List"},
+    {"cup": "star", "won": "4.0", "what": "semester GPA, spring 2026"},
+    {"cup": "star", "won": "21x faster", "what": "job list after tuning, from 267 ms to 12.7 ms", "project": "job-tracker"},
+    {"cup": "cup", "won": "10 bugs", "what": "found by my two test suites, 3 in my own app and 7 in others", "project": "qa-java"},
+    {"cup": "plate", "won": "95%", "what": "of Redis 7.4's GET speed, from a server I wrote in Java", "project": "redis"}
+  ],
   "skills": [
     {"group": "Languages", "items": ["Java", "Python", "TypeScript", "SQL", "PowerShell", "Bash"]},
     {"group": "Back end", "items": ["Spring Boot", "Spring Security", "Spring Data JPA", "Flyway", "REST APIs"]},
@@ -82,9 +90,10 @@
     "work_authorization": null
   },
   "photos": [
-    {"file": "lights", "size": [1400, 1050], "shows": "The floodlit stadium at night, April 2013", "title": "Santiago Bernabéu Stadium, Real Madrid - Borussia Dortmund, 2013 - 15.jpg", "author": "Little Savage", "source": "https://commons.wikimedia.org/wiki/File:Santiago_Bernabéu_Stadium,_Real_Madrid_-_Borussia_Dortmund,_2013_-_15.jpg", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "changes": "Colour adjusted and darkened. This adaptation is shared under the same licence."},
+    {"file": "stadium", "size": [1400, 875], "shows": "The stadium and Madrid from the air, published June 2018, turned into a night view", "title": "Santiago Bernabeu", "author": "Benjamín Gremler", "source": "https://unsplash.com/photos/02F9a0NOHro", "license": "Unsplash License", "license_url": "https://unsplash.com/license", "changes": "Taken in daylight. Turned into night for this site: the sky, the lights and the glow are added, and club lettering, crest and advertising are painted out."},
+    {"file": "cibeles", "size": [1400, 934], "shows": "The Cibeles fountain in Madrid at dusk, August 2013", "title": "Cibeles (2).jpg", "author": "Fernando García", "source": "https://commons.wikimedia.org/wiki/File:Cibeles_(2).jpg", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/", "changes": "Cropped on the page, colour adjusted."},
     {"file": "stand", "size": [1400, 415], "shows": "The upper tiers under the lights, April 2013", "title": "Santiago Bernabéu Stadium, Real Madrid - Borussia Dortmund, 2013 - 16.jpg", "author": "Little Savage", "source": "https://commons.wikimedia.org/wiki/File:Santiago_Bernabéu_Stadium,_Real_Madrid_-_Borussia_Dortmund,_2013_-_16.jpg", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "changes": "Cropped to the upper tiers, colour adjusted. This adaptation is shared under the same licence."},
-    {"file": "steps", "size": [1400, 1049], "shows": "Orange steps between the seats", "title": "Santiago Bernabéu Stadium - panoramio (1).jpg", "author": "Tevfik Teker", "source": "https://commons.wikimedia.org/wiki/File:Santiago_Bernabéu_Stadium_-_panoramio_(1).jpg", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0/", "changes": "Cropped to the steps, colour adjusted."},
+    {"file": "corner", "size": [1400, 924], "shows": "The pitch and stands from the upper tier at night, April 2013", "title": "Santiago Bernabéu Stadium, Real Madrid - Borussia Dortmund, 2013 - 14.jpg", "author": "Little Savage", "source": "https://commons.wikimedia.org/wiki/File:Santiago_Bernabéu_Stadium,_Real_Madrid_-_Borussia_Dortmund,_2013_-_14.jpg", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "changes": "Cropped, colour adjusted. This adaptation is shared under the same licence."},
     {"file": "tunnel", "size": [1400, 788], "shows": "Stairs from the tunnel to the pitch, December 2015", "title": "Tunnel onto the Field Dec 24, 2015, 2-47 PM (23651142823).jpg", "author": "F Delventhal", "source": "https://commons.wikimedia.org/wiki/File:Tunnel_onto_the_Field_Dec_24,_2015,_2-47_PM_(23651142823).jpg", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/", "changes": "Colour adjusted and darkened."},
     {"file": "facade", "size": [1400, 684], "shows": "The renovated steel facade, 2023", "title": "Estadio Santiago Bernabeu - Reforma 2023 - 001.jpg", "author": "Américo Toledano", "source": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernabeu_-_Reforma_2023_-_001.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "changes": "Cropped to the facade, colour adjusted. This adaptation is shared under the same licence."}
   ]
