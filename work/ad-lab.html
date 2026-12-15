@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Active Directory lab: case study by Pukar Puri</title>
+<meta name="description" content="A small company network in VirtualBox, scripted in PowerShell: a Windows Server domain, Group Policy, an Ubuntu client joined to it, and helpdesk runbooks.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Active Directory lab: case study by Pukar Puri">
+<meta property="og:description" content="A small company network in VirtualBox, scripted in PowerShell: a Windows Server domain, Group Policy, an Ubuntu client joined to it, and helpdesk runbooks.">
+<meta property="og:image" content="https://pukarpuri17.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pukarpuri17.github.io/work/ad-lab.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#15181a">
+<link rel="preload" href="/fonts/BigShouldersDisplay-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/InstrumentSans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in"><a class="mark" href="/">Estadio Pukar Puri</a><nav class="nav" aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#journey">Journey</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#contact">Contact</a></li></ul></nav><details class="menu"><summary>Resumes</summary><ul><li class="menu-sep"><a href="/Pukar_Puri_Resume.pdf">General resume (PDF)</a></li><li><a href="/software.html">Software engineer</a></li><li><a href="/data-analyst.html">Data analyst</a></li><li><a href="/data-engineer.html">Data engineer</a></li><li><a href="/qa.html">QA engineer</a></li><li><a href="/it-support.html">IT support</a></li></ul></details></div></header>
+<main id="main">
+<section class="case-head night" aria-labelledby="case-h">
+  <div class="wrap case-head-in">
+    <div>
+      <p class="crumb"><a href="/#work">Work</a></p>
+      <h1 id="case-h">Active Directory lab</h1>
+      <p class="lead">A small company network in VirtualBox, scripted in PowerShell: a Windows Server domain, Group Policy, an Ubuntu client joined to it, and helpdesk runbooks.</p>
+      <p class="actions"><a class="button" href="https://github.com/PukarPuri17/ad-home-lab">Code and runbooks</a></p>
+    </div>
+    <div class="case-facts"><ul class="stack" aria-label="Built with"><li>Windows Server</li><li>Active Directory</li><li>PowerShell</li><li>Group Policy</li><li>Ubuntu</li><li>VirtualBox</li></ul></div>
+  </div>
+</section>
+<div class="concourse case-body">
+  <div class="wrap">
+    <figure class="shot"><img src="/img/ad-lab-runbook.webp" width="1286" height="968" alt="Windows Server Manager with a PowerShell window listing PASS for every helpdesk runbook check." decoding="async"></figure><div class="brief"><section class="case-sec"><h2>The problem</h2><p>Helpdesk work is mostly accounts, groups, permissions and policy on a Windows domain. I wanted to do it on a real one, and be able to rebuild it from scratch.</p></section><section class="case-sec"><h2>The goal</h2><p>A domain built entirely from scripts, with the everyday tickets (password resets, lockouts, offboarding) written as runbooks and tested end to end.</p></section></div><section class="case-sec"><h2>How it's built</h2><div><ul><li>DC01: Windows Server 2022 as domain controller and DNS for the domain, on a VirtualBox NAT network.</li><li>20 fictional users in five departments, built from a CSV: OUs, security groups, password and lockout policy.</li><li>Department and public file shares with NTFS permissions and access-based enumeration; Group Policy for drive maps, screen lock and a logon banner.</li><li>An Ubuntu desktop joined to the domain with realmd and SSSD: only staff may sign in, IT gets sudo.</li></ul></div></section><section class="case-sec"><h2>Decisions</h2><div><dl><div><dt>Least privilege for the helpdesk</dt><dd>The helpdesk group can reset passwords and unlock accounts inside Staff only, through delegated permissions. It isn't a Domain Admins member.</dd></div><div><dt>No secrets in the repository</dt><dd>Starting passwords are random, must be changed at first sign-in, and are saved only on the domain controller.</dd></div></dl></div></section><section class="case-sec"><h2>Testing</h2><div><ul><li>A test runs a user from hiring to offboarding on the live domain: all 15 checks pass.</li><li>A read-only health check covers the domain, global catalog, core services, the DC's DNS records and forwarding.</li></ul></div></section><p class="sources">Every number on this page comes from the project's own documents: <a href="https://github.com/PukarPuri17/ad-home-lab#readme">README</a>.</p>
+    <p class="next">Next project: <a href="/work/securechat.html">Encrypted chat server</a></p>
+  </div>
+</div>
+<section id="contact" class="exit night" aria-labelledby="contact-h">
+  <div class="wrap exit-in">
+    <div>
+      <h2 id="contact-h">Contact</h2>
+      <p class="exit-note">Open to entry-level roles from February 2027. Email is the fastest way to reach me.</p>
+      <a class="email" href="mailto:pukarpuri@gmail.com">pukarpuri@gmail.com</a>
+    </div>
+    <div class="exit-side">
+      <ul class="exit-links"><li><a href="/Pukar_Puri_Resume.pdf">Resume (PDF)</a></li><li><a href="https://github.com/PukarPuri17">GitHub</a></li><li><a href="https://www.linkedin.com/in/pukar-puri-pp2003">LinkedIn</a></li><li><a href="https://public.tableau.com/app/profile/pukar.puri">Tableau Public</a></li></ul>
+      <p class="based">Based in St. Cloud, Minnesota.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap foot-in"><p>&copy; 2026 Pukar Puri</p><p>Stadium photographs by Américo Toledano (CC BY-SA 4.0) and Daniel from Glasgow (CC BY 2.0), adapted. <a href="/credits.html">Photo credits and licences</a></p></div></footer>
+</body>
+</html>

@@ -3,101 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Pukar Puri: QA engineer portfolio</title>
-<meta name="description" content="Black-box test automation: 73 API, security and Playwright tests that found 3 real bugs.">
+<meta name="description" content="Black-box test automation in Python and Java: 96 tests across two suites that found 10 real defects.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pukar Puri: QA engineer portfolio">
-<meta property="og:description" content="Black-box test automation: 73 API, security and Playwright tests that found 3 real bugs.">
+<meta property="og:description" content="Black-box test automation in Python and Java: 96 tests across two suites that found 10 real defects.">
 <meta property="og:image" content="https://pukarpuri17.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pukarpuri17.github.io/qa.html">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16191f" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#15181a">
+<link rel="preload" href="/fonts/BigShouldersDisplay-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/InstrumentSans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="site-name" href="index.html">Pukar Puri</a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="index.html#work">Work</a>
-      <a href="index.html#background">Background</a>
-      <a href="https://github.com/PukarPuri17">GitHub</a>
-      <!-- roles-nav --><details class="menu"><summary>Resumes</summary><ul><li><a href="Pukar_Puri_Resume.pdf">General resume (PDF)</a></li><li class="menu-sep"><a href="software.html">Software engineer</a></li><li><a href="data-analyst.html">Data analyst</a></li><li><a href="data-engineer.html">Data engineer</a></li><li><a href="qa.html" aria-current="page">QA engineer</a></li><li><a href="it-support.html">IT support</a></li></ul></details><!-- /roles-nav -->
-    </nav>
-  </div>
-</header>
-
+<header class="top"><div class="wrap top-in"><a class="mark" href="/">Estadio Pukar Puri</a><nav class="nav" aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#journey">Journey</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#contact">Contact</a></li></ul></nav><details class="menu"><summary>Resumes</summary><ul><li class="menu-sep"><a href="/Pukar_Puri_Resume.pdf">General resume (PDF)</a></li><li><a href="/software.html">Software engineer</a></li><li><a href="/data-analyst.html">Data analyst</a></li><li><a href="/data-engineer.html">Data engineer</a></li><li><a href="/qa.html" aria-current="page">QA engineer</a></li><li><a href="/it-support.html">IT support</a></li></ul></details></div></header>
 <main id="main">
-  <section aria-labelledby="role-h">
-    <div class="wrap">
-      <div class="role-head">
-        <p class="crumb"><a href="index.html">Pukar Puri</a> / QA engineer</p>
-        <h1 id="role-h">QA and test automation projects</h1>
-        <p class="lead">Black-box test automation: 73 API, security and Playwright tests that found 3 real bugs.</p>
-        <div class="actions"><a class="button" href="resumes/Pukar_Puri_Resume_QA_Test_Automation.pdf">Download my QA engineer resume</a><a href="mailto:pukarpuri@gmail.com">pukarpuri@gmail.com</a></div>
-      </div>
-      <div class="entries">
-        <article class="entry">
-        <h2><a href="https://github.com/PukarPuri17/job-tracker-qa">QA suite for the job tracker</a></h2>
-        <p>Black-box tests against the deployed tracker, kept in their own repository.</p>
-        <ul>
-        <li>59 API and security tests in pytest, 14 Playwright browser tests and a Locust load test.</li>
-        <li>Found three real bugs, each written up and fixed with a regression test.</li>
-        </ul>
-        <p class="links"><a href="https://github.com/PukarPuri17/job-tracker-qa">Code</a><a href="https://github.com/PukarPuri17/job-tracker-qa/blob/main/BUGS.md">Bug reports</a></p>
-        </article>
-        <article class="entry">
-        <h2><a href="https://github.com/PukarPuri17/job-tracker">Job application tracker with H-1B sponsor lookup</a></h2>
-        <p>Java 21, Spring Boot, PostgreSQL and React with TypeScript in one Docker image, live on Render.</p>
-        <ul>
-        <li>Fixed an N+1 query and a full-table scan: the list went from a median of 267 ms to 12.7 ms, and from 40 to 1,410 requests per second under load.</li>
-        <li>Resume matching with a small embedding model that runs inside the app, with no outside API.</li>
-        <li>Tests run on a real PostgreSQL in CI on every push.</li>
-        </ul>
-        <figure><img src="img/job-tracker.webp" width="1600" height="1245" loading="lazy" alt="The job tracker with four applications, each showing an H-1B sponsor badge and a resume match."></figure>
-        <p class="links"><a href="https://job-tracker-vwrn.onrender.com">Live app</a><a href="https://github.com/PukarPuri17/job-tracker">Code</a><a href="https://github.com/PukarPuri17/job-tracker/blob/main/DESIGN.md">Design notes</a></p>
-        </article>
-        <article class="entry">
-        <h2><a href="https://github.com/PukarPuri17/redis-clone-java">A Redis-compatible server in Java</a></h2>
-        <p>About 60 Redis commands on a single-threaded, non-blocking event loop that real Redis clients can use.</p>
-        <ul>
-        <li>A parser that handles commands split across reads, pipelining and binary values.</li>
-        <li>Benchmarked against Redis 7.4 on the same machine with redis-benchmark: on par there, with the limits written up.</li>
-        <li>49 tests on every push, with expiry tested on a fake clock.</li>
-        </ul>
-        <p class="links"><a href="https://github.com/PukarPuri17/redis-clone-java">Code and benchmark</a></p>
-        </article>
-        <article class="entry">
-        <h2><a href="https://github.com/PukarPuri17/h1b-sponsor-pipeline">H-1B sponsor data pipeline</a></h2>
-        <p>Department of Labor Excel files to Parquet, then DuckDB and SQL models down to an entry-level sponsors table.</p>
-        <ul>
-        <li>119,207 filings in, 103,500 certified H-1B cases after filtering and removing duplicates.</li>
-        <li>Data-quality tests on the real warehouse, run in CI on every push and weekly.</li>
-        </ul>
-        <p class="links"><a href="https://github.com/PukarPuri17/h1b-sponsor-pipeline">Code</a></p>
-        </article>
-        <article class="entry">
-        <h2><a href="https://github.com/PukarPuri17/securechatsystem">An encrypted multi-user chat server</a></h2>
-        <p>Python sockets and threads, with an RSA-2048 key exchange and Fernet encryption on every message.</p>
-        <ul>
-        <li>Fernet adds an HMAC tag to every message, so tampering is detected. 22 automated tests.</li>
-        </ul>
-        <p class="links"><a href="https://github.com/PukarPuri17/securechatsystem">Code</a></p>
-        </article>
-      </div>
-      <p class="role-others">Other roles: <a href="software.html">Software engineer</a><a href="data-analyst.html">Data analyst</a><a href="data-engineer.html">Data engineer</a><a href="it-support.html">IT support</a></p>
+<section class="case-head night" aria-labelledby="role-h">
+  <div class="wrap">
+    <p class="crumb"><a href="/">Pukar Puri</a></p>
+    <h1 id="role-h">QA and test automation projects</h1>
+    <p class="lead">Black-box test automation in Python and Java: 96 tests across two suites that found 10 real defects.</p>
+    <p class="actions"><a class="button" href="/resumes/Pukar_Puri_Resume_QA_Test_Automation.pdf">Download my QA engineer resume</a><a href="mailto:pukarpuri@gmail.com">pukarpuri@gmail.com</a></p>
+  </div>
+</section>
+<section class="board night" aria-label="Projects">
+  <div class="wrap">
+    <ul class="rows"><li class="row"><div class="row-name"><h2><a href="/work/qa-suite.html">QA suite for the job tracker</a></h2><p>Python, pytest, Playwright, Locust, GitHub Actions</p></div><p class="score"><b>3</b> <span class="score-label">real bugs found in the tracker, each fixed with a regression test</span></p><span class="row-cue" aria-hidden="true">Case study</span></li><li class="row"><div class="row-name"><h2><a href="/work/job-tracker.html">Job application tracker</a></h2><p>Java 21, Spring Boot, Spring Security, PostgreSQL, React, TypeScript, Docker</p></div><p class="score"><s><span class="sr">from </span>267</s> <span class="sr">to </span><b>12.7</b> <span class="score-label">ms, list request median, before and after</span></p><span class="row-cue" aria-hidden="true">Case study</span></li><li class="row"><div class="row-name"><h2><a href="/work/redis.html">Redis-compatible server</a></h2><p>Java 21, NIO, No dependencies</p></div><p class="score"><b>72,860</b> <span class="score-label">GET per second, against 76,864 for Redis 7.4 on the same machine</span></p><span class="row-cue" aria-hidden="true">Case study</span></li><li class="row"><div class="row-name"><h2><a href="/work/pipeline.html">H-1B sponsor data pipeline</a></h2><p>Python, SQL, DuckDB, dbt, Dagster, Parquet, pytest</p></div><p class="score"><b>103,500</b> <span class="score-label">certified H-1B cases from 119,207 filings</span></p><span class="row-cue" aria-hidden="true">Case study</span></li><li class="row"><div class="row-name"><h2><a href="/work/qa-java.html">QA automation in Java</a></h2><p>Java 21, Selenium, REST Assured, TestNG, AssertJ, Maven, GitHub Actions</p></div><p class="score"><b>7</b> <span class="score-label">defects found in two apps I didn't write, each with a test that reproduces it</span></p><span class="row-cue" aria-hidden="true">Case study</span></li><li class="row"><div class="row-name"><h2><a href="/work/securechat.html">Encrypted chat server</a></h2><p>Python, sockets, threading, SQLite, cryptography</p></div><p class="score score-none">A multi-user terminal chat in Python with sign-in, an RSA-2048 key exchange and Fernet-encrypted messages. 22 automated tests.</p><span class="row-cue" aria-hidden="true">Case study</span></li></ul>
+    <nav class="others" aria-label="Other roles"><p>Other roles</p><ul><li><a href="/software.html">Software engineer</a></li><li><a href="/data-analyst.html">Data analyst</a></li><li><a href="/data-engineer.html">Data engineer</a></li><li><a href="/it-support.html">IT support</a></li></ul></nav>
+  </div>
+</section>
+<section id="contact" class="exit night" aria-labelledby="contact-h">
+  <div class="wrap exit-in">
+    <div>
+      <h2 id="contact-h">Contact</h2>
+      <p class="exit-note">Open to entry-level roles from February 2027. Email is the fastest way to reach me.</p>
+      <a class="email" href="mailto:pukarpuri@gmail.com">pukarpuri@gmail.com</a>
     </div>
-  </section>
+    <div class="exit-side">
+      <ul class="exit-links"><li><a href="/Pukar_Puri_Resume.pdf">Resume (PDF)</a></li><li><a href="https://github.com/PukarPuri17">GitHub</a></li><li><a href="https://www.linkedin.com/in/pukar-puri-pp2003">LinkedIn</a></li><li><a href="https://public.tableau.com/app/profile/pukar.puri">Tableau Public</a></li></ul>
+      <p class="based">Based in St. Cloud, Minnesota.</p>
+    </div>
+  </div>
+</section>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">&copy; 2026 Pukar Puri</div>
-</footer>
+<footer class="foot"><div class="wrap foot-in"><p>&copy; 2026 Pukar Puri</p><p>Stadium photographs by Américo Toledano (CC BY-SA 4.0) and Daniel from Glasgow (CC BY 2.0), adapted. <a href="/credits.html">Photo credits and licences</a></p></div></footer>
 </body>
 </html>

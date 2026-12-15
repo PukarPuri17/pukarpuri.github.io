@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Email A/B test: case study by Pukar Puri</title>
+<meta name="description" content="64,000 customers split three ways: checking the experiment can be trusted, measuring each email&#x27;s effect, and recommending which to send.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Email A/B test: case study by Pukar Puri">
+<meta property="og:description" content="64,000 customers split three ways: checking the experiment can be trusted, measuring each email&#x27;s effect, and recommending which to send.">
+<meta property="og:image" content="https://pukarpuri17.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pukarpuri17.github.io/work/ab-test.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#15181a">
+<link rel="preload" href="/fonts/BigShouldersDisplay-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/InstrumentSans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in"><a class="mark" href="/">Estadio Pukar Puri</a><nav class="nav" aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#journey">Journey</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#contact">Contact</a></li></ul></nav><details class="menu"><summary>Resumes</summary><ul><li class="menu-sep"><a href="/Pukar_Puri_Resume.pdf">General resume (PDF)</a></li><li><a href="/software.html">Software engineer</a></li><li><a href="/data-analyst.html">Data analyst</a></li><li><a href="/data-engineer.html">Data engineer</a></li><li><a href="/qa.html">QA engineer</a></li><li><a href="/it-support.html">IT support</a></li></ul></details></div></header>
+<main id="main">
+<section class="case-head night" aria-labelledby="case-h">
+  <div class="wrap case-head-in">
+    <div>
+      <p class="crumb"><a href="/#work">Work</a></p>
+      <h1 id="case-h">Email A/B test</h1>
+      <p class="lead">64,000 customers split three ways: checking the experiment can be trusted, measuring each email's effect, and recommending which to send.</p>
+      <p class="actions"><a class="button" href="https://github.com/PukarPuri17/email-campaign-ab-test">Code and write-up</a></p>
+    </div>
+    <div class="case-facts"><ul class="stack" aria-label="Built with"><li>Python</li><li>Statistics</li></ul></div>
+  </div>
+</section>
+<div class="concourse case-body">
+  <div class="wrap">
+    <div class="brief"><section class="case-sec"><h2>The problem</h2><p>A retailer randomly split 64,000 recent customers into a men's email, a women's email and no email, and recorded visits, purchases and spend for two weeks. Which email should it send?</p></section><section class="case-sec"><h2>The goal</h2><p>Check the randomization before reading any result, then measure each email against no email with confidence intervals.</p></section></div><section class="case-sec"><h2>Decisions</h2><div><dl><div><dt>Trust checks first</dt><dd>Group sizes match a random split (chi-square p = 0.90), the groups look alike before the email (largest standardized difference 0.009), and the test could detect a 39% lift at 80% power.</dd></div><div><dt>Corrected for comparing two emails</dt><dd>All six differences stay significant after a Holm correction.</dd></div></dl></div></section><section class="case-sec"><h2>Results</h2><div><div class="table"><table><caption>Each email against no email</caption><thead><tr><th scope="col">Measure</th><th scope="col" class=num>No email</th><th scope="col" class=num>Men's</th><th scope="col" class=num>Women's</th></tr></thead><tbody><tr><th scope="row">Bought</th><td class="num">0.57%</td><td class="num">1.25%</td><td class="num">0.88%</td></tr><tr><th scope="row">Spend per customer</th><td class="num">$0.65</td><td class="num">$1.42</td><td class="num">$1.08</td></tr><tr><th scope="row">Extra revenue per 1,000 emails</th><td class="num"></td><td class="num">$770</td><td class="num">$424</td></tr></tbody></table></div></div></section><section class="case-sec"><h2>Limits</h2><div><ul><li>One campaign over two weeks: nothing about long-term value, unsubscribes or repeat emails.</li><li>The finding that the women's email didn't help men's-only buyers comes from a split chosen after looking at the data, so it's a lead to test, not a proven fact.</li></ul></div></section><p class="sources">Every number on this page comes from the project's own documents: <a href="https://github.com/PukarPuri17/email-campaign-ab-test#readme">README</a>.</p>
+    <p class="next">Next project: <a href="/work/ad-lab.html">Active Directory lab</a></p>
+  </div>
+</div>
+<section id="contact" class="exit night" aria-labelledby="contact-h">
+  <div class="wrap exit-in">
+    <div>
+      <h2 id="contact-h">Contact</h2>
+      <p class="exit-note">Open to entry-level roles from February 2027. Email is the fastest way to reach me.</p>
+      <a class="email" href="mailto:pukarpuri@gmail.com">pukarpuri@gmail.com</a>
+    </div>
+    <div class="exit-side">
+      <ul class="exit-links"><li><a href="/Pukar_Puri_Resume.pdf">Resume (PDF)</a></li><li><a href="https://github.com/PukarPuri17">GitHub</a></li><li><a href="https://www.linkedin.com/in/pukar-puri-pp2003">LinkedIn</a></li><li><a href="https://public.tableau.com/app/profile/pukar.puri">Tableau Public</a></li></ul>
+      <p class="based">Based in St. Cloud, Minnesota.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap foot-in"><p>&copy; 2026 Pukar Puri</p><p>Stadium photographs by Américo Toledano (CC BY-SA 4.0) and Daniel from Glasgow (CC BY 2.0), adapted. <a href="/credits.html">Photo credits and licences</a></p></div></footer>
+</body>
+</html>

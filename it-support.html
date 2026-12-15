@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Pukar Puri: IT support portfolio</title>
 <meta name="description" content="A Windows Server domain built from scripts, with PowerShell helpdesk runbooks that pass 15 of 15 checks.">
 <meta property="og:type" content="website">
@@ -11,67 +12,44 @@
 <meta property="og:image" content="https://pukarpuri17.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pukarpuri17.github.io/it-support.html">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16191f" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#15181a">
+<link rel="preload" href="/fonts/BigShouldersDisplay-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/InstrumentSans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <a class="site-name" href="index.html">Pukar Puri</a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="index.html#work">Work</a>
-      <a href="index.html#background">Background</a>
-      <a href="https://github.com/PukarPuri17">GitHub</a>
-      <!-- roles-nav --><details class="menu"><summary>Resumes</summary><ul><li><a href="Pukar_Puri_Resume.pdf">General resume (PDF)</a></li><li class="menu-sep"><a href="software.html">Software engineer</a></li><li><a href="data-analyst.html">Data analyst</a></li><li><a href="data-engineer.html">Data engineer</a></li><li><a href="qa.html">QA engineer</a></li><li><a href="it-support.html" aria-current="page">IT support</a></li></ul></details><!-- /roles-nav -->
-    </nav>
-  </div>
-</header>
-
+<header class="top"><div class="wrap top-in"><a class="mark" href="/">Estadio Pukar Puri</a><nav class="nav" aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#journey">Journey</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#contact">Contact</a></li></ul></nav><details class="menu"><summary>Resumes</summary><ul><li class="menu-sep"><a href="/Pukar_Puri_Resume.pdf">General resume (PDF)</a></li><li><a href="/software.html">Software engineer</a></li><li><a href="/data-analyst.html">Data analyst</a></li><li><a href="/data-engineer.html">Data engineer</a></li><li><a href="/qa.html">QA engineer</a></li><li><a href="/it-support.html" aria-current="page">IT support</a></li></ul></details></div></header>
 <main id="main">
-  <section aria-labelledby="role-h">
-    <div class="wrap">
-      <div class="role-head">
-        <p class="crumb"><a href="index.html">Pukar Puri</a> / IT support</p>
-        <h1 id="role-h">IT support projects</h1>
-        <p class="lead">A Windows Server domain built from scripts, with PowerShell helpdesk runbooks that pass 15 of 15 checks.</p>
-        <div class="actions"><a class="button" href="resumes/Pukar_Puri_Resume_IT_Support.pdf">Download my IT support resume</a><a href="mailto:pukarpuri@gmail.com">pukarpuri@gmail.com</a></div>
-      </div>
-      <div class="entries">
-        <article class="entry">
-        <h2><a href="https://github.com/PukarPuri17/ad-home-lab">A Windows Server domain with helpdesk runbooks</a></h2>
-        <p>Windows Server 2022 and Active Directory built from scripts: OUs, security groups, 20 users and password policy.</p>
-        <ul>
-        <li>PowerShell runbooks for common helpdesk tickets, such as password resets, lockouts and offboarding.</li>
-        <li>A test that runs a user through hiring to offboarding on the live domain: all 15 checks pass.</li>
-        </ul>
-        <figure><img src="img/ad-lab-runbook.webp" width="1286" height="968" loading="lazy" alt="Windows Server Manager with a PowerShell window listing PASS for every helpdesk runbook check."></figure>
-        <p class="links"><a href="https://github.com/PukarPuri17/ad-home-lab">Code and runbooks</a></p>
-        </article>
-        <article class="entry">
-        <h2><a href="https://github.com/PukarPuri17/job-tracker">Job application tracker with H-1B sponsor lookup</a></h2>
-        <p>Java 21, Spring Boot, PostgreSQL and React with TypeScript in one Docker image, live on Render.</p>
-        <ul>
-        <li>Fixed an N+1 query and a full-table scan: the list went from a median of 267 ms to 12.7 ms, and from 40 to 1,410 requests per second under load.</li>
-        <li>Resume matching with a small embedding model that runs inside the app, with no outside API.</li>
-        <li>Tests run on a real PostgreSQL in CI on every push.</li>
-        </ul>
-        <figure><img src="img/job-tracker.webp" width="1600" height="1245" loading="lazy" alt="The job tracker with four applications, each showing an H-1B sponsor badge and a resume match."></figure>
-        <p class="links"><a href="https://job-tracker-vwrn.onrender.com">Live app</a><a href="https://github.com/PukarPuri17/job-tracker">Code</a><a href="https://github.com/PukarPuri17/job-tracker/blob/main/DESIGN.md">Design notes</a></p>
-        </article>
-      </div>
-      <p class="role-others">Other roles: <a href="software.html">Software engineer</a><a href="data-analyst.html">Data analyst</a><a href="data-engineer.html">Data engineer</a><a href="qa.html">QA engineer</a></p>
+<section class="case-head night" aria-labelledby="role-h">
+  <div class="wrap">
+    <p class="crumb"><a href="/">Pukar Puri</a></p>
+    <h1 id="role-h">IT support projects</h1>
+    <p class="lead">A Windows Server domain built from scripts, with PowerShell helpdesk runbooks that pass 15 of 15 checks.</p>
+    <p class="actions"><a class="button" href="/resumes/Pukar_Puri_Resume_IT_Support.pdf">Download my IT support resume</a><a href="mailto:pukarpuri@gmail.com">pukarpuri@gmail.com</a></p>
+  </div>
+</section>
+<section class="board night" aria-label="Projects">
+  <div class="wrap">
+    <ul class="rows"><li class="row"><div class="row-name"><h2><a href="/work/ad-lab.html">Active Directory lab</a></h2><p>Windows Server, Active Directory, PowerShell, Group Policy, Ubuntu, VirtualBox</p></div><p class="score score-none">A small company network in VirtualBox, scripted in PowerShell: a Windows Server domain, Group Policy, an Ubuntu client joined to it, and helpdesk runbooks.</p><span class="row-cue" aria-hidden="true">Case study</span></li><li class="row"><div class="row-name"><h2><a href="/work/job-tracker.html">Job application tracker</a></h2><p>Java 21, Spring Boot, Spring Security, PostgreSQL, React, TypeScript, Docker</p></div><p class="score"><s><span class="sr">from </span>267</s> <span class="sr">to </span><b>12.7</b> <span class="score-label">ms, list request median, before and after</span></p><span class="row-cue" aria-hidden="true">Case study</span></li></ul>
+    <nav class="others" aria-label="Other roles"><p>Other roles</p><ul><li><a href="/software.html">Software engineer</a></li><li><a href="/data-analyst.html">Data analyst</a></li><li><a href="/data-engineer.html">Data engineer</a></li><li><a href="/qa.html">QA engineer</a></li></ul></nav>
+  </div>
+</section>
+<section id="contact" class="exit night" aria-labelledby="contact-h">
+  <div class="wrap exit-in">
+    <div>
+      <h2 id="contact-h">Contact</h2>
+      <p class="exit-note">Open to entry-level roles from February 2027. Email is the fastest way to reach me.</p>
+      <a class="email" href="mailto:pukarpuri@gmail.com">pukarpuri@gmail.com</a>
     </div>
-  </section>
+    <div class="exit-side">
+      <ul class="exit-links"><li><a href="/Pukar_Puri_Resume.pdf">Resume (PDF)</a></li><li><a href="https://github.com/PukarPuri17">GitHub</a></li><li><a href="https://www.linkedin.com/in/pukar-puri-pp2003">LinkedIn</a></li><li><a href="https://public.tableau.com/app/profile/pukar.puri">Tableau Public</a></li></ul>
+      <p class="based">Based in St. Cloud, Minnesota.</p>
+    </div>
+  </div>
+</section>
 </main>
-
-<footer class="site-footer">
-  <div class="wrap">&copy; 2026 Pukar Puri</div>
-</footer>
+<footer class="foot"><div class="wrap foot-in"><p>&copy; 2026 Pukar Puri</p><p>Stadium photographs by Américo Toledano (CC BY-SA 4.0) and Daniel from Glasgow (CC BY 2.0), adapted. <a href="/credits.html">Photo credits and licences</a></p></div></footer>
 </body>
 </html>

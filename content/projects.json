@@ -1,0 +1,362 @@
+[
+  {
+    "slug": "job-tracker",
+    "title": "Job application tracker",
+    "summary": "A full-stack app for tracking applications from saved to offer, with each employer's H-1B sponsor history and a resume match. Live on Render.",
+    "stack": ["Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "React", "TypeScript", "Docker"],
+    "roles": ["software", "data-engineer", "qa", "it-support"],
+    "featured": true,
+    "order": 10,
+    "score": {"from": "267", "to": "12.7", "label": "ms, list request median, before and after"},
+    "links": [["Live app", "https://job-tracker-vwrn.onrender.com"], ["Code", "https://github.com/PukarPuri17/job-tracker"], ["Design notes", "https://github.com/PukarPuri17/job-tracker/blob/main/DESIGN.md"]],
+    "image": {"src": "img/job-tracker.webp", "width": 1600, "height": 1245, "alt": "The job tracker with four applications. Each shows an H-1B sponsor badge from the pipeline's data and a resume match, for example Strong match, missing Apache Spark and Airflow, for a data engineer role."},
+    "case": {
+      "problem": "Entry-level postings rarely say whether a company sponsors H-1B visas, and a spreadsheet of applications can't look that up. I wanted one place to track applications that also shows each employer's sponsorship history and how well a posting fits my resume.",
+      "goal": "A tracker for the whole hiring process (saved, applied, interviewing, offer, rejected) with a sponsor lookup built on Department of Labor data, and resume matching that never sends a resume to an outside service.",
+      "architecture": [
+        "Spring Boot 4 on Java 21, with Spring Security, Spring Data JPA, Bean Validation and Flyway migrations, on PostgreSQL 17.",
+        "A React 19 and TypeScript front end built with Vite, served from the same Docker image.",
+        "Sponsor data for 21,116 employers, exported from the H-1B pipeline and imported as a job: validated in full, applied as a diff in one transaction, skipped when its checksum hasn't changed.",
+        "Resume matching with the all-MiniLM-L6-v2 embedding model, run inside the app with ONNX Runtime.",
+        "Micrometer and Prometheus metrics. GitHub Actions runs the tests on every push and a k6 load test on demand."
+      ],
+      "decisions": [
+        {"title": "A session cookie, not a token in browser storage", "text": "The session id lives in an HttpOnly cookie that page scripts can't read, so an XSS bug can't steal it. Every write must echo a CSRF token, passwords are BCrypt hashes, and the session id changes at sign-in."},
+        {"title": "Tests on real PostgreSQL, not H2", "text": "Full-text search, indexes and collation behave differently in an in-memory database, so the back-end tests run on an embedded PostgreSQL 17."},
+        {"title": "Sign-in limits checked before BCrypt", "text": "5 attempts per email, then 1 a minute; 30 per client IP, then 1 every 2 seconds. Wrong password and unknown email give the same message, so accounts can't be enumerated."},
+        {"title": "Honest sponsor wording", "text": "No match means no filings in this quarter, not that the company doesn't sponsor."}
+      ],
+      "challenges": [
+        {"title": "A slow list: N+1 queries and a full-table scan", "text": "The list ran one sponsor lookup per application, about 333 queries for 200 applications, and each prefix lookup scanned all 21,116 sponsor rows because LIKE couldn't use the index under the database collation. Batched lookups (2 queries per list), a varchar_pattern_ops index and an index-friendly range condition fixed it. Under load the old version was far slower than its single-user time: about 80 queries per request competed for a 5-connection pool."}
+      ],
+      "testing": [
+        "56 back-end tests (JUnit 5 and MockMvc on embedded PostgreSQL 17) and 19 front-end tests (Vitest and Testing Library), run on every push.",
+        "A k6 load test: 20 signed-in users with 60 applications each, loading their lists for 60 seconds. Old and new versions ran one after the other on the same runner, each with a fresh database.",
+        "A separate black-box QA suite found 3 bugs in the app; each was fixed with a regression test."
+      ],
+      "results": [
+        {"caption": "List of 200 applications, one user", "head": ["Measure", "Before", "After"],
+         "rows": [["Median", "267 ms", "12.7 ms"], ["p95", "312 ms", "17 ms"], ["One prefix lookup", "1.6 ms", "0.15 ms"]]},
+        {"caption": "Under load: 20 users for 60 seconds", "head": ["Measure", "Before", "After"],
+         "rows": [["Requests per second", "40", "1,410"], ["Median", "450 ms", "11 ms"], ["p95", "534 ms", "25 ms"], ["Errors", "0%", "0%"]]},
+        {"caption": "Resume matching, ranking quality (NDCG@5, higher is better)", "head": ["Method", "Keywords", "As shipped"],
+         "rows": [["Score", "0.827", "0.908"]]}
+      ],
+      "limits": [
+        "Matching was scored on a synthetic set I wrote, 12 resumes and 34 postings. It shows the method ranks better than keywords on that set, not how it does on real postings.",
+        "The live demo runs on a free instance that sleeps when idle, so the first visit can take up to a minute."
+      ]
+    },
+    "sources": [["README", "https://github.com/PukarPuri17/job-tracker#readme"], ["Design notes", "https://github.com/PukarPuri17/job-tracker/blob/main/DESIGN.md"]]
+  },
+  {
+    "slug": "redis",
+    "title": "Redis-compatible server",
+    "summary": "An in-memory database server in Java that speaks the Redis protocol, so redis-cli, redis-benchmark and client libraries work unchanged.",
+    "stack": ["Java 21", "NIO", "No dependencies"],
+    "roles": ["software", "qa"],
+    "featured": true,
+    "order": 20,
+    "score": {"to": "72,860", "label": "GET per second, against 76,864 for Redis 7.4 on the same machine"},
+    "links": [["Code and benchmark", "https://github.com/PukarPuri17/redis-clone-java"], ["Design notes", "https://github.com/PukarPuri17/redis-clone-java/blob/main/DESIGN.md"]],
+    "case": {
+      "problem": "I wanted to understand how a database server serves many clients from one thread, and what it takes to survive a crash without losing data.",
+      "goal": "A server real Redis tools can talk to, with expiry and persistence done the way Redis does them, measured against Redis itself.",
+      "architecture": [
+        "Java 21 with no dependencies.",
+        "A single-threaded, non-blocking event loop: one thread serves every client, so commands are atomic without locks.",
+        "An incremental RESP parser that handles pipelining and telnet-style inline commands, with size limits against hostile clients.",
+        "Append-only file persistence with always, everysec or no fsync, and compaction with BGREWRITEAOF.",
+        "About 60 commands over strings, lists, hashes and sets, with Redis's exact error messages."
+      ],
+      "decisions": [
+        {"title": "One thread, one event loop", "text": "The same model as Redis. No locks to get wrong, and the bottleneck is the network rather than command execution."},
+        {"title": "Expiry: lazy plus sampled", "text": "A key is deleted when it's read after expiring, and a background sweep samples keys so expired ones don't pile up unread."},
+        {"title": "Not built, on purpose", "text": "Replication, cluster, MULTI, pub/sub, Lua, sorted sets and RDB snapshots are left out, and the design notes say why."}
+      ],
+      "challenges": [
+        {"title": "Bytes that arrive in pieces", "text": "A command can be split across TCP reads, thousands can arrive pipelined in one read, and binary values can contain the protocol's own line endings. The parser keeps its place between reads."},
+        {"title": "Crash recovery", "text": "A torn last write is cut off on restart. Corruption in the middle of the file refuses to start, rather than loading bad data."}
+      ],
+      "testing": [
+        "49 tests on every push.",
+        "Parser: a command fed one byte at a time, 10,000 pipelined commands, binary values, a 3 MB value arriving in pieces, malformed input.",
+        "Commands run against a fake clock, so expiry is tested without sleeping. Failed commands change nothing and aren't logged.",
+        "Over real sockets: 50 clients each sending 1,000 INCRs to one key end at exactly 50,000. Data survives a restart, a crash mid-write is recovered, and BGREWRITEAOF shrinks the file more than 5 times while keeping every value and TTL."
+      ],
+      "results": [
+        {"caption": "redis-benchmark, operations per second: same 4-vCPU runner, 50 clients, 200,000 requests, no persistence", "head": ["Command", "Redis 7.4", "This server"],
+         "rows": [["SET", "74,766", "70,348"], ["GET", "76,864", "72,860"], ["INCR", "66,423", "73,073"], ["LPUSH", "73,099", "73,126"], ["RPOP", "78,647", "74,047"], ["HSET", "78,034", "74,239"]]}
+      ],
+      "limits": [
+        "On par with Redis on this machine says more about the benchmark than the server: the benchmark client shares the runner's 4 cores, so both are probably limited by it, and this is one run.",
+        "Memory per key and tail latency weren't measured. Redis, written in C with compact encodings, would be expected to win on both."
+      ]
+    },
+    "sources": [["README", "https://github.com/PukarPuri17/redis-clone-java#readme"], ["Benchmark workflow", "https://github.com/PukarPuri17/redis-clone-java/blob/main/.github/workflows/benchmark.yml"]]
+  },
+  {
+    "slug": "pipeline",
+    "title": "H-1B sponsor data pipeline",
+    "summary": "Department of Labor filing records into a tested DuckDB warehouse with dbt, orchestrated by Dagster, loading each new quarter incrementally.",
+    "stack": ["Python", "SQL", "DuckDB", "dbt", "Dagster", "Parquet", "pytest"],
+    "roles": ["software", "data-analyst", "data-engineer", "qa"],
+    "featured": true,
+    "order": 30,
+    "score": {"to": "103,500", "label": "certified H-1B cases from 119,207 filings"},
+    "links": [["Code", "https://github.com/PukarPuri17/h1b-sponsor-pipeline"]],
+    "case": {
+      "problem": "The Department of Labor publishes every H-1B filing, but as quarterly Excel workbooks of about 120,000 rows each, slow to open and not consistent from year to year.",
+      "goal": "A warehouse that answers which employers sponsor entry-level computer science roles, where, and at what salary, and that takes in each new quarter without reprocessing everything.",
+      "architecture": [
+        "Extract: each workbook is read once and converted to Parquet.",
+        "Load: only new or changed Parquet files are added to DuckDB. Each file's SHA-256 is kept in a load log, and a changed file replaces only its own rows.",
+        "Transform with dbt: a staging model types and cleans every row, a fact table keeps one certified H-1B case per case number, and a mart ranks entry-level sponsors.",
+        "Dagster runs it: a sensor starts a run when a new workbook lands, a weekly schedule re-runs as a safety net, and every dbt test shows up as an asset check."
+      ],
+      "decisions": [
+        {"title": "An incremental fact table", "text": "The fact table is a dbt incremental model (delete+insert on the case number). A run looks only at cases in newly loaded files, but for those cases it considers every staged row, so backfilling an older quarter never overwrites a newer decision."},
+        {"title": "A failed test stops what depends on it", "text": "dbt build runs the data tests between models, so a bad staging table never reaches the mart."},
+        {"title": "New columns don't break the load", "text": "A column that appears in a newer year's file is added to the table instead of failing the run."}
+      ],
+      "challenges": [
+        {"title": "Proving incremental equals full", "text": "Incremental loads are easy to get subtly wrong, so a test checks that an incremental run produces exactly the same table as a full refresh."},
+        {"title": "Downloads by hand", "text": "The DOL site blocks automated downloads. Files go into a folder by hand, and the Dagster sensor picks them up from there."}
+      ],
+      "testing": [
+        "11 dbt data tests: unique and not-null keys, accepted job families and quarters, wages in a sane range, a unique mart grain.",
+        "27 pytest tests: each stage, incremental scenarios, the Dagster job end to end, and checks on the real warehouse.",
+        "On the full FY2026 Q4 file the Dagster job runs in about 40 seconds on a laptop. A rerun with no new file skips the load and processes 0 rows."
+      ],
+      "results": [
+        {"caption": "FY2026 Q4, entry level (prevailing wage Level I, full-time)", "head": ["Job family", "Positions", "Employers", "Median wage"],
+         "rows": [["Software developer", "3,755", "1,265", "$103,397"], ["Data scientist", "2,663", "450", "$90,000"], ["Database and data engineering", "296", "125", "$97,686"], ["QA and test", "215", "141", "$82,000"], ["Systems analyst", "196", "162", "$84,943"], ["IT support and network", "129", "85", "$79,666"]]}
+      ],
+      "limits": [
+        "One quarter of data so far, FY2026 Q4.",
+        "If the DOL republishes a file with a case removed, the incremental run keeps that case. A full refresh fixes it."
+      ]
+    },
+    "sources": [["README", "https://github.com/PukarPuri17/h1b-sponsor-pipeline#readme"]]
+  },
+  {
+    "slug": "qa-suite",
+    "title": "QA suite for the job tracker",
+    "summary": "Black-box API, security, browser and load tests against my job tracker, in their own repository. They found 3 real bugs.",
+    "stack": ["Python", "pytest", "Playwright", "Locust", "GitHub Actions"],
+    "roles": ["software", "qa"],
+    "featured": true,
+    "order": 40,
+    "score": {"to": "3", "label": "real bugs found in the tracker, each fixed with a regression test"},
+    "links": [["Code", "https://github.com/PukarPuri17/job-tracker-qa"], ["Bug reports", "https://github.com/PukarPuri17/job-tracker-qa/blob/main/BUGS.md"]],
+    "case": {
+      "problem": "The job tracker had its own tests, written by the person who wrote the code. I wanted tests that only see what a user or another client sees.",
+      "goal": "Black-box tests in a separate repository, run against a real build of the app on every push, the way a QA engineer tests an application from the outside.",
+      "architecture": [
+        "pytest and requests for the API and security tests, through a client that keeps the session cookie and sends the CSRF token like the browser does, and can leave it out on purpose.",
+        "Playwright for the browser tests, with one page object per screen.",
+        "Locust for a load test with pass and fail thresholds.",
+        "GitHub Actions checks out the tracker from its own repository, builds it, starts it with PostgreSQL, then runs every suite on every push and weekly. HTML reports and traces are saved on each run."
+      ],
+      "decisions": [
+        {"title": "Accessible locators", "text": "Elements are found by role and label, the way users and screen readers find them, not by CSS paths. One test failing this way exposed an accessibility bug in the app."},
+        {"title": "Every test gets its own new user", "text": "So tests are independent, can run in any order, and never need the database reset."},
+        {"title": "Fail fast", "text": "If the app isn't running, the suite stops with one clear message instead of 73 connection errors."}
+      ],
+      "challenges": [
+        {"title": "High: signing in again after signing out failed", "text": "A 403 until the page was reloaded. Found by the UI tests."},
+        {"title": "Medium: the API stored names with surrounding spaces", "text": "Company and role were saved untrimmed, creating near-duplicates for any client other than the web form. Found by an API test."},
+        {"title": "Low: typing during a save was erased", "text": "The add form reset when the save finished, wiping what was typed meanwhile. Found by a UI test."}
+      ],
+      "challenges_title": "Bugs found",
+      "testing": [
+        "73 of 73 passing against the fixed app: 59 API and security tests, 14 browser tests.",
+        "Security: 401 when signed out, users can't read, edit or delete each other's data, CSRF token required, HttpOnly session cookie, session id changes at sign-in, SQL injection and XSS attempts.",
+        "Load: 25 concurrent users for 60 seconds, failing if more than 1% of requests fail or p95 goes over 800 ms."
+      ],
+      "results": [
+        {"caption": "Load test, latest run", "head": ["Measure", "Result"],
+         "rows": [["Requests", "1,116"], ["Failures", "0"], ["p95", "55 ms"], ["Throughput", "about 19 per second"]]}
+      ],
+      "limits": [
+        "The load test runs against a build started on the CI runner, not the live free instance, so it shows the app's behaviour under load rather than the host's capacity.",
+        "Sign-up is the slowest call, about 230 ms, by design: BCrypt is deliberately slow to make password cracking expensive."
+      ]
+    },
+    "sources": [["README", "https://github.com/PukarPuri17/job-tracker-qa#readme"], ["Bug reports", "https://github.com/PukarPuri17/job-tracker-qa/blob/main/BUGS.md"]]
+  },
+  {
+    "slug": "qa-java",
+    "title": "QA automation in Java",
+    "summary": "Selenium UI and REST Assured API tests for two public practice apps I didn't write. They found 7 defects.",
+    "stack": ["Java 21", "Selenium", "REST Assured", "TestNG", "AssertJ", "Maven", "GitHub Actions"],
+    "roles": ["software", "qa"],
+    "featured": true,
+    "order": 50,
+    "score": {"to": "7", "label": "defects found in two apps I didn't write, each with a test that reproduces it"},
+    "links": [["Code", "https://github.com/PukarPuri17/qa-automation-java"], ["Bug reports", "https://github.com/PukarPuri17/qa-automation-java/blob/main/BUGS.md"]],
+    "case": {
+      "problem": "Most QA teams test in Java with Selenium and REST Assured, against software someone else wrote. My other suite tests my own app in Python.",
+      "goal": "Automated UI and API tests for a hotel booking REST API and a set of web pages with common UI patterns, with every defect written up with steps, expected and actual results.",
+      "architecture": [
+        "Page objects for each page, exposing what a user can do; tests never touch locators.",
+        "A booking API client that holds the base URL and headers. Tests send typed records, or raw JSON when the point is an invalid payload, and responses are checked against a JSON schema.",
+        "TestNG runs API methods and UI classes in parallel; a listener saves a screenshot when a UI test fails.",
+        "GitHub Actions runs Chrome headless; Selenium Manager fetches the matching driver."
+      ],
+      "decisions": [
+        {"title": "Explicit waits only", "text": "The implicit wait is zero, and every lookup waits for the exact condition it needs, so slow pages don't cause flaky tests and no test sleeps."},
+        {"title": "Known-defect tests kept separate", "text": "They assert the correct behaviour and sit in their own TestNG group, so the main suite stays green and a separate CI job shows whether each bug is still open."},
+        {"title": "Columns found by header text", "text": "The table under test has no ids or classes, so sorting tests find a column by its heading."}
+      ],
+      "testing": [
+        "23 tests pass by default in about 30 seconds: 11 API tests and 12 UI tests.",
+        "7 known-defect tests, one per bug.",
+        "API: create and read back a booking, schema validation, search, 404s for unknown ids, malformed JSON, writes without a token refused. UI: checkboxes, dropdowns, delayed content, JavaScript alerts, key presses, sorting a table by text and by money."
+      ],
+      "limits": [
+        "Both apps are shared public sandboxes. Tests create bookings and don't delete them, because deleting needs the sandbox's shared admin login; the sandbox resets its data regularly.",
+        "Nothing here measures performance."
+      ]
+    },
+    "sources": [["README", "https://github.com/PukarPuri17/qa-automation-java#readme"]]
+  },
+  {
+    "slug": "dashboard",
+    "title": "Who sponsors new grads",
+    "summary": "A Tableau Public dashboard built on the pipeline's output: which employers sponsor entry-level tech roles, where, and what they pay.",
+    "stack": ["Tableau", "SQL", "DuckDB", "Python"],
+    "roles": ["data-analyst", "data-engineer"],
+    "featured": false,
+    "order": 60,
+    "links": [["Open the dashboard", "https://public.tableau.com/app/profile/pukar.puri/viz/h1b_entry_level_dashboard/WhoSponsorsCSNewGradsH-1BEntry-LevelTechJobsFY2026Q4"], ["Data", "https://github.com/PukarPuri17/h1b-sponsor-dashboard"]],
+    "image": {"src": "img/h1b-dashboard.webp", "width": 1600, "height": 1193, "alt": "Tableau dashboard titled Who Sponsors CS New Grads, with key numbers, filings by job family, pay by wage level, a U.S. map and the top sponsors."},
+    "case": {
+      "problem": "New graduates who need sponsorship mostly hear about the biggest sponsors. I wanted to see how spread out entry-level sponsorship really is.",
+      "goal": "Answer four questions: which employers file the most entry-level tech applications, which states have the most, how entry-level pay compares with experienced roles, and which job families have the most openings.",
+      "architecture": [
+        "SQL exports from the pipeline's warehouse into four CSV files.",
+        "A KPI strip, a filled map by state, the top 15 sponsors, entry versus senior pay by job family, and entry-level filings by job family.",
+        "Job family and state filters applied to every sheet that uses the filings."
+      ],
+      "results": [
+        {"caption": "FY2026 Q4 findings", "head": ["Finding", "Value"],
+         "rows": [["Entry-level share of certified full-time tech filings", "8.6% (4,323 of 50,153)"], ["Employers filing entry-level tech applications", "1,991"], ["Of those, employers that filed only one", "1,407"], ["Share of filings from the top 10 employers", "22%"], ["Software developers, median entry-level wage", "$112,000"]]}
+      ],
+      "limits": [
+        "One quarter of filings. Entry level means prevailing wage Level I, full-time, tech job family, yearly wage between $20,000 and $1 million."
+      ]
+    },
+    "sources": [["README", "https://github.com/PukarPuri17/h1b-sponsor-dashboard#readme"]]
+  },
+  {
+    "slug": "retail",
+    "title": "Retail revenue analysis",
+    "summary": "Why a retailer's revenue stalled: 1.07 million real transactions in SQL, an Excel workbook, a Power BI report and a memo for management.",
+    "stack": ["SQL", "DuckDB", "Excel", "Power BI", "Python"],
+    "roles": ["data-analyst", "data-engineer"],
+    "featured": false,
+    "order": 70,
+    "links": [["Code and report", "https://github.com/PukarPuri17/retail-customer-analysis"], ["Memo", "https://github.com/PukarPuri17/retail-customer-analysis/blob/main/REPORT.md"]],
+    "case": {
+      "problem": "A UK online gift retailer, two years of transactions (Online Retail II, UCI, CC BY 4.0). Is the business growing, who are its best customers, and where is it losing them?",
+      "goal": "Findings and recommendations a manager can act on, backed by SQL models anyone can rerun.",
+      "architecture": [
+        "SQL models in DuckDB: cleaning, completed sales, monthly KPIs, cohort retention, RFM segments and revenue concentration.",
+        "An Excel KPI dashboard with live formulas, XLOOKUP, pivot tables and a cohort heatmap.",
+        "A two-page Power BI report on a star schema with a date table and DAX measures."
+      ],
+      "challenges": [
+        {"title": "Cancellations that undo earlier sales", "text": "5,990 lines, £546K, including one 80,995-unit order, were cancelled in full later. Each is matched one-to-one to its cancellation with window functions and removed from both sales and returns, while partial returns are kept and reported as the return rate."}
+      ],
+      "results": [
+        {"caption": "Key findings", "head": ["Finding", "Value"],
+         "rows": [["Year-over-year revenue", "+2.2%"], ["Orders, and average order value", "−3.8%, +6.2%"], ["First-time buyers, Jan–Nov 2011 vs 2010", "−54%"], ["Revenue from the top 20% of customers", "76.7%"], ["At Risk former repeat buyers", "814, £1.55M lifetime value"]]}
+      ]
+    },
+    "sources": [["README", "https://github.com/PukarPuri17/retail-customer-analysis#readme"]]
+  },
+  {
+    "slug": "ab-test",
+    "title": "Email A/B test",
+    "summary": "64,000 customers split three ways: checking the experiment can be trusted, measuring each email's effect, and recommending which to send.",
+    "stack": ["Python", "Statistics"],
+    "roles": ["data-analyst"],
+    "featured": false,
+    "order": 80,
+    "links": [["Code and write-up", "https://github.com/PukarPuri17/email-campaign-ab-test"]],
+    "case": {
+      "problem": "A retailer randomly split 64,000 recent customers into a men's email, a women's email and no email, and recorded visits, purchases and spend for two weeks. Which email should it send?",
+      "goal": "Check the randomization before reading any result, then measure each email against no email with confidence intervals.",
+      "decisions": [
+        {"title": "Trust checks first", "text": "Group sizes match a random split (chi-square p = 0.90), the groups look alike before the email (largest standardized difference 0.009), and the test could detect a 39% lift at 80% power."},
+        {"title": "Corrected for comparing two emails", "text": "All six differences stay significant after a Holm correction."}
+      ],
+      "results": [
+        {"caption": "Each email against no email", "head": ["Measure", "No email", "Men's", "Women's"],
+         "rows": [["Bought", "0.57%", "1.25%", "0.88%"], ["Spend per customer", "$0.65", "$1.42", "$1.08"], ["Extra revenue per 1,000 emails", "", "$770", "$424"]]}
+      ],
+      "limits": [
+        "One campaign over two weeks: nothing about long-term value, unsubscribes or repeat emails.",
+        "The finding that the women's email didn't help men's-only buyers comes from a split chosen after looking at the data, so it's a lead to test, not a proven fact."
+      ]
+    },
+    "sources": [["README", "https://github.com/PukarPuri17/email-campaign-ab-test#readme"]]
+  },
+  {
+    "slug": "ad-lab",
+    "title": "Active Directory lab",
+    "summary": "A small company network in VirtualBox, scripted in PowerShell: a Windows Server domain, Group Policy, an Ubuntu client joined to it, and helpdesk runbooks.",
+    "stack": ["Windows Server", "Active Directory", "PowerShell", "Group Policy", "Ubuntu", "VirtualBox"],
+    "roles": ["it-support"],
+    "featured": false,
+    "order": 90,
+    "links": [["Code and runbooks", "https://github.com/PukarPuri17/ad-home-lab"]],
+    "image": {"src": "img/ad-lab-runbook.webp", "width": 1286, "height": 968, "alt": "Windows Server Manager with a PowerShell window listing PASS for every helpdesk runbook check."},
+    "case": {
+      "problem": "Helpdesk work is mostly accounts, groups, permissions and policy on a Windows domain. I wanted to do it on a real one, and be able to rebuild it from scratch.",
+      "goal": "A domain built entirely from scripts, with the everyday tickets (password resets, lockouts, offboarding) written as runbooks and tested end to end.",
+      "architecture": [
+        "DC01: Windows Server 2022 as domain controller and DNS for the domain, on a VirtualBox NAT network.",
+        "20 fictional users in five departments, built from a CSV: OUs, security groups, password and lockout policy.",
+        "Department and public file shares with NTFS permissions and access-based enumeration; Group Policy for drive maps, screen lock and a logon banner.",
+        "An Ubuntu desktop joined to the domain with realmd and SSSD: only staff may sign in, IT gets sudo."
+      ],
+      "decisions": [
+        {"title": "Least privilege for the helpdesk", "text": "The helpdesk group can reset passwords and unlock accounts inside Staff only, through delegated permissions. It isn't a Domain Admins member."},
+        {"title": "No secrets in the repository", "text": "Starting passwords are random, must be changed at first sign-in, and are saved only on the domain controller."}
+      ],
+      "testing": [
+        "A test runs a user from hiring to offboarding on the live domain: all 15 checks pass.",
+        "A read-only health check covers the domain, global catalog, core services, the DC's DNS records and forwarding."
+      ]
+    },
+    "sources": [["README", "https://github.com/PukarPuri17/ad-home-lab#readme"]]
+  },
+  {
+    "slug": "securechat",
+    "title": "Encrypted chat server",
+    "summary": "A multi-user terminal chat in Python with sign-in, an RSA-2048 key exchange and Fernet-encrypted messages. 22 automated tests.",
+    "stack": ["Python", "sockets", "threading", "SQLite", "cryptography"],
+    "roles": ["software", "qa"],
+    "featured": false,
+    "order": 100,
+    "links": [["Code", "https://github.com/PukarPuri17/securechatsystem"]],
+    "case": {
+      "problem": "My first published project: how do you get a message between clients without anyone on the network reading or changing it?",
+      "goal": "A chat server where users register and sign in, and every message on the wire is encrypted and tamper-evident.",
+      "architecture": [
+        "A threaded socket server that handles many clients at once.",
+        "Each client gets the chat's Fernet key through an RSA-2048 (OAEP) key exchange.",
+        "Fernet adds an HMAC-SHA256 tag to every message, so a changed message is rejected.",
+        "Users stored in SQLite with salted SHA-256 password hashes."
+      ],
+      "testing": ["22 automated tests."],
+      "limits": [
+        "One Fernet key is shared by every client, so messages are encrypted between each client and the server, not end to end between users.",
+        "Salted SHA-256 is fast to compute. For passwords, bcrypt or Argon2 would be the better choice, as the job tracker uses."
+      ]
+    },
+    "sources": [["README", "https://github.com/PukarPuri17/securechatsystem#readme"], ["Server code", "https://github.com/PukarPuri17/securechatsystem/blob/main/server.py"]]
+  }
+]

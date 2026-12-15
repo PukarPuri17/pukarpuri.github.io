@@ -1,0 +1,95 @@
+{
+  "name": "Pukar Puri",
+  "mark": "Estadio Pukar Puri",
+  "url": "https://pukarpuri17.github.io/",
+  "title": "Pukar Puri: software, data and QA engineering",
+  "description": "Computer science graduate from St. Cloud State. A live job tracker, a Redis-compatible server, an H-1B data pipeline and the test suites behind them, each measured.",
+  "role_line": "Software, data and QA engineering. I build things, then measure them.",
+  "intro": "Computer science graduate, St. Cloud State University, December 2026. A live full-stack app, a Redis-compatible server, an H-1B data pipeline and the test suites behind them.",
+  "nav": [
+    ["Work", "work"],
+    ["Journey", "journey"],
+    ["Skills", "skills"],
+    ["Writing", "writing"],
+    ["Contact", "contact"]
+  ],
+  "resume": "Pukar_Puri_Resume.pdf",
+  "roles": {
+    "software": {"label": "Software engineer", "h1": "Software engineering projects", "pdf": "resumes/Pukar_Puri_Resume_Software_Engineer.pdf",
+                 "lead": "Full-stack Java and React, a Redis-compatible server, and the tests behind them, each measured.", "first": "job-tracker"},
+    "data-analyst": {"label": "Data analyst", "h1": "Data analysis projects", "pdf": "resumes/Pukar_Puri_Resume_Data_Analyst.pdf",
+                     "lead": "SQL, Power BI, Excel and Tableau on real data, written up as findings a manager can act on.", "first": "retail"},
+    "data-engineer": {"label": "Data engineer", "h1": "Data engineering projects", "pdf": "resumes/Pukar_Puri_Resume_Data_Engineer.pdf",
+                      "lead": "Tested pipelines from raw files to a warehouse: 119,207 Department of Labor filings through dbt models, orchestrated by Dagster.", "first": "pipeline"},
+    "qa": {"label": "QA engineer", "h1": "QA and test automation projects", "pdf": "resumes/Pukar_Puri_Resume_QA_Test_Automation.pdf",
+           "lead": "Black-box test automation in Python and Java: 96 tests across two suites that found 10 real defects.", "first": "qa-suite"},
+    "it-support": {"label": "IT support", "h1": "IT support projects", "pdf": "resumes/Pukar_Puri_Resume_IT_Support.pdf",
+                   "lead": "A Windows Server domain built from scripts, with PowerShell helpdesk runbooks that pass 15 of 15 checks.", "first": "ad-lab"}
+  },
+  "journey": [
+    {"when": "January 2023 to August 2026", "what": "Chartwells, St. Cloud State dining",
+     "text": "Started as a dining associate and was promoted to student supervisor in 2024. In 2025 I ran three campus outlets at once, scheduling 10 to 15 staff at each."},
+    {"when": "April 2026", "what": "First published project",
+     "text": "A multi-user chat server in Python with encrypted messages and 22 automated tests."},
+    {"when": "December 2026", "what": "B.S. Computer Science, St. Cloud State University",
+     "text": "GPA 3.40, Dean's List three semesters. Data structures, databases, operating systems and distributed systems."},
+    {"when": "December 2026", "what": "A job-search system, built and tested",
+     "text": "An H-1B data pipeline, a dashboard of who sponsors new grads, a job tracker that looks employers up in that data, and a QA suite that tests the tracker from the outside. Then a Redis-compatible server, two analyses and a Java test suite."},
+    {"when": "February 2027", "what": "Available for full-time work",
+     "text": "Entry-level software, data, QA or IT support roles, anywhere in the U.S."}
+  ],
+  "skills": [
+    {"group": "Languages", "items": ["Java", "Python", "TypeScript", "SQL", "PowerShell", "Bash"]},
+    {"group": "Back end", "items": ["Spring Boot", "Spring Security", "Spring Data JPA", "Flyway", "REST APIs"]},
+    {"group": "Front end", "items": ["React", "TypeScript", "Vite"]},
+    {"group": "Data", "items": ["PostgreSQL", "DuckDB", "dbt", "Dagster", "Parquet", "Tableau", "Power BI", "Excel"]},
+    {"group": "Testing", "items": ["JUnit 5", "pytest", "Playwright", "Selenium", "REST Assured", "TestNG", "Locust", "k6", "Vitest"]},
+    {"group": "Delivery", "items": ["Docker", "GitHub Actions", "Prometheus", "Render"]},
+    {"group": "Systems and IT", "items": ["Windows Server", "Active Directory", "Group Policy", "DNS", "Ubuntu", "VirtualBox"]}
+  ],
+  "writing": [
+    {"title": "Finding and fixing a slow list", "kind": "Design notes", "project": "job-tracker",
+     "text": "How an N+1 query and a full-table scan were found, and why each fix works. Also full-text search, rate limiting and resume matching.",
+     "url": "https://github.com/PukarPuri17/job-tracker/blob/main/DESIGN.md"},
+    {"title": "One thread, one event loop", "kind": "Design notes", "project": "redis",
+     "text": "How a Redis-compatible server parses bytes that arrive in pieces, expires keys and survives a crash, and what was left out on purpose.",
+     "url": "https://github.com/PukarPuri17/redis-clone-java/blob/main/DESIGN.md"},
+    {"title": "Why a retailer's revenue stalled", "kind": "Business memo", "project": "retail",
+     "text": "Findings and recommendations for management from 1.07 million transactions.",
+     "url": "https://github.com/PukarPuri17/retail-customer-analysis/blob/main/REPORT.md"},
+    {"title": "Three bugs in my own app", "kind": "Bug reports", "project": "qa-suite",
+     "text": "Steps, expected and actual results for each bug the QA suite found in the job tracker, and how it was fixed.",
+     "url": "https://github.com/PukarPuri17/job-tracker-qa/blob/main/BUGS.md"},
+    {"title": "Seven defects in two practice apps", "kind": "Bug reports", "project": "qa-java",
+     "text": "Defects found in a booking API and a set of web pages I didn't write, each with a test that reproduces it.",
+     "url": "https://github.com/PukarPuri17/qa-automation-java/blob/main/BUGS.md"}
+  ],
+  "contact": {
+    "email": "pukarpuri@gmail.com",
+    "note": "Open to entry-level roles from February 2027. Email is the fastest way to reach me.",
+    "based": "St. Cloud, Minnesota",
+    "links": [
+      ["GitHub", "https://github.com/PukarPuri17"],
+      ["LinkedIn", "https://www.linkedin.com/in/pukar-puri-pp2003"],
+      ["Tableau Public", "https://public.tableau.com/app/profile/pukar.puri"]
+    ],
+    "work_authorization": null
+  },
+  "photos": [
+    {"file": "facade", "size": [1400, 647], "shows": "The renovated steel facade of the Santiago Bernabéu stadium, Madrid, 2023",
+     "title": "Estadio Santiago Bernabeu - Reforma 2023 - 001.jpg", "author": "Américo Toledano",
+     "source": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernabeu_-_Reforma_2023_-_001.jpg",
+     "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "changes": "Cropped to the facade, converted to a dark two-colour tone. This adaptation is shared under CC BY-SA 4.0."},
+    {"file": "roof", "size": [1400, 316], "shows": "The roof truss and skylights from the upper tier, 2024",
+     "title": "Estadio Santiago Bernabeu (53988637843).jpg", "author": "Daniel from Glasgow, United Kingdom",
+     "source": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernabeu_(53988637843).jpg",
+     "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "changes": "Cropped to the roof, converted to a dark two-colour tone."},
+    {"file": "tiers", "size": [1400, 348], "shows": "The seating tiers across the bowl, 2024",
+     "title": "Estadio Santiago Bernabeu (53988637913).jpg", "author": "Daniel from Glasgow, United Kingdom",
+     "source": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernabeu_(53988637913).jpg",
+     "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "changes": "Cropped to the tiers, converted to a light two-colour tone."}
+  ]
+}

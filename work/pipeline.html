@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>H-1B sponsor data pipeline: case study by Pukar Puri</title>
+<meta name="description" content="Department of Labor filing records into a tested DuckDB warehouse with dbt, orchestrated by Dagster, loading each new quarter incrementally.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="H-1B sponsor data pipeline: case study by Pukar Puri">
+<meta property="og:description" content="Department of Labor filing records into a tested DuckDB warehouse with dbt, orchestrated by Dagster, loading each new quarter incrementally.">
+<meta property="og:image" content="https://pukarpuri17.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pukarpuri17.github.io/work/pipeline.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#15181a">
+<link rel="preload" href="/fonts/BigShouldersDisplay-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/InstrumentSans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in"><a class="mark" href="/">Estadio Pukar Puri</a><nav class="nav" aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#journey">Journey</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#contact">Contact</a></li></ul></nav><details class="menu"><summary>Resumes</summary><ul><li class="menu-sep"><a href="/Pukar_Puri_Resume.pdf">General resume (PDF)</a></li><li><a href="/software.html">Software engineer</a></li><li><a href="/data-analyst.html">Data analyst</a></li><li><a href="/data-engineer.html">Data engineer</a></li><li><a href="/qa.html">QA engineer</a></li><li><a href="/it-support.html">IT support</a></li></ul></details></div></header>
+<main id="main">
+<section class="case-head night" aria-labelledby="case-h">
+  <div class="wrap case-head-in">
+    <div>
+      <p class="crumb"><a href="/#work">Work</a></p>
+      <h1 id="case-h">H-1B sponsor data pipeline</h1>
+      <p class="lead">Department of Labor filing records into a tested DuckDB warehouse with dbt, orchestrated by Dagster, loading each new quarter incrementally.</p>
+      <p class="actions"><a class="button" href="https://github.com/PukarPuri17/h1b-sponsor-pipeline">Code</a></p>
+    </div>
+    <div class="case-facts"><p class="score"><b>103,500</b> <span class="score-label">certified H-1B cases from 119,207 filings</span></p><ul class="stack" aria-label="Built with"><li>Python</li><li>SQL</li><li>DuckDB</li><li>dbt</li><li>Dagster</li><li>Parquet</li><li>pytest</li></ul></div>
+  </div>
+</section>
+<div class="concourse case-body">
+  <div class="wrap">
+    <div class="brief"><section class="case-sec"><h2>The problem</h2><p>The Department of Labor publishes every H-1B filing, but as quarterly Excel workbooks of about 120,000 rows each, slow to open and not consistent from year to year.</p></section><section class="case-sec"><h2>The goal</h2><p>A warehouse that answers which employers sponsor entry-level computer science roles, where, and at what salary, and that takes in each new quarter without reprocessing everything.</p></section></div><section class="case-sec"><h2>How it's built</h2><div><ul><li>Extract: each workbook is read once and converted to Parquet.</li><li>Load: only new or changed Parquet files are added to DuckDB. Each file's SHA-256 is kept in a load log, and a changed file replaces only its own rows.</li><li>Transform with dbt: a staging model types and cleans every row, a fact table keeps one certified H-1B case per case number, and a mart ranks entry-level sponsors.</li><li>Dagster runs it: a sensor starts a run when a new workbook lands, a weekly schedule re-runs as a safety net, and every dbt test shows up as an asset check.</li></ul></div></section><section class="case-sec"><h2>Decisions</h2><div><dl><div><dt>An incremental fact table</dt><dd>The fact table is a dbt incremental model (delete+insert on the case number). A run looks only at cases in newly loaded files, but for those cases it considers every staged row, so backfilling an older quarter never overwrites a newer decision.</dd></div><div><dt>A failed test stops what depends on it</dt><dd>dbt build runs the data tests between models, so a bad staging table never reaches the mart.</dd></div><div><dt>New columns don't break the load</dt><dd>A column that appears in a newer year's file is added to the table instead of failing the run.</dd></div></dl></div></section><section class="case-sec"><h2>Challenges</h2><div><dl><div><dt>Proving incremental equals full</dt><dd>Incremental loads are easy to get subtly wrong, so a test checks that an incremental run produces exactly the same table as a full refresh.</dd></div><div><dt>Downloads by hand</dt><dd>The DOL site blocks automated downloads. Files go into a folder by hand, and the Dagster sensor picks them up from there.</dd></div></dl></div></section><section class="case-sec"><h2>Testing</h2><div><ul><li>11 dbt data tests: unique and not-null keys, accepted job families and quarters, wages in a sane range, a unique mart grain.</li><li>27 pytest tests: each stage, incremental scenarios, the Dagster job end to end, and checks on the real warehouse.</li><li>On the full FY2026 Q4 file the Dagster job runs in about 40 seconds on a laptop. A rerun with no new file skips the load and processes 0 rows.</li></ul></div></section><section class="case-sec"><h2>Results</h2><div><div class="table"><table><caption>FY2026 Q4, entry level (prevailing wage Level I, full-time)</caption><thead><tr><th scope="col">Job family</th><th scope="col" class=num>Positions</th><th scope="col" class=num>Employers</th><th scope="col" class=num>Median wage</th></tr></thead><tbody><tr><th scope="row">Software developer</th><td class="num">3,755</td><td class="num">1,265</td><td class="num">$103,397</td></tr><tr><th scope="row">Data scientist</th><td class="num">2,663</td><td class="num">450</td><td class="num">$90,000</td></tr><tr><th scope="row">Database and data engineering</th><td class="num">296</td><td class="num">125</td><td class="num">$97,686</td></tr><tr><th scope="row">QA and test</th><td class="num">215</td><td class="num">141</td><td class="num">$82,000</td></tr><tr><th scope="row">Systems analyst</th><td class="num">196</td><td class="num">162</td><td class="num">$84,943</td></tr><tr><th scope="row">IT support and network</th><td class="num">129</td><td class="num">85</td><td class="num">$79,666</td></tr></tbody></table></div></div></section><section class="case-sec"><h2>Limits</h2><div><ul><li>One quarter of data so far, FY2026 Q4.</li><li>If the DOL republishes a file with a case removed, the incremental run keeps that case. A full refresh fixes it.</li></ul></div></section><p class="sources">Every number on this page comes from the project's own documents: <a href="https://github.com/PukarPuri17/h1b-sponsor-pipeline#readme">README</a>.</p>
+    <p class="next">Next project: <a href="/work/qa-suite.html">QA suite for the job tracker</a></p>
+  </div>
+</div>
+<section id="contact" class="exit night" aria-labelledby="contact-h">
+  <div class="wrap exit-in">
+    <div>
+      <h2 id="contact-h">Contact</h2>
+      <p class="exit-note">Open to entry-level roles from February 2027. Email is the fastest way to reach me.</p>
+      <a class="email" href="mailto:pukarpuri@gmail.com">pukarpuri@gmail.com</a>
+    </div>
+    <div class="exit-side">
+      <ul class="exit-links"><li><a href="/Pukar_Puri_Resume.pdf">Resume (PDF)</a></li><li><a href="https://github.com/PukarPuri17">GitHub</a></li><li><a href="https://www.linkedin.com/in/pukar-puri-pp2003">LinkedIn</a></li><li><a href="https://public.tableau.com/app/profile/pukar.puri">Tableau Public</a></li></ul>
+      <p class="based">Based in St. Cloud, Minnesota.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap foot-in"><p>&copy; 2026 Pukar Puri</p><p>Stadium photographs by Américo Toledano (CC BY-SA 4.0) and Daniel from Glasgow (CC BY 2.0), adapted. <a href="/credits.html">Photo credits and licences</a></p></div></footer>
+</body>
+</html>

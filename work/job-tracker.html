@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Job application tracker: case study by Pukar Puri</title>
+<meta name="description" content="A full-stack app for tracking applications from saved to offer, with each employer&#x27;s H-1B sponsor history and a resume match. Live on Render.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Job application tracker: case study by Pukar Puri">
+<meta property="og:description" content="A full-stack app for tracking applications from saved to offer, with each employer&#x27;s H-1B sponsor history and a resume match. Live on Render.">
+<meta property="og:image" content="https://pukarpuri17.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pukarpuri17.github.io/work/job-tracker.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#15181a">
+<link rel="preload" href="/fonts/BigShouldersDisplay-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/InstrumentSans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in"><a class="mark" href="/">Estadio Pukar Puri</a><nav class="nav" aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#journey">Journey</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#contact">Contact</a></li></ul></nav><details class="menu"><summary>Resumes</summary><ul><li class="menu-sep"><a href="/Pukar_Puri_Resume.pdf">General resume (PDF)</a></li><li><a href="/software.html">Software engineer</a></li><li><a href="/data-analyst.html">Data analyst</a></li><li><a href="/data-engineer.html">Data engineer</a></li><li><a href="/qa.html">QA engineer</a></li><li><a href="/it-support.html">IT support</a></li></ul></details></div></header>
+<main id="main">
+<section class="case-head night" aria-labelledby="case-h">
+  <div class="wrap case-head-in">
+    <div>
+      <p class="crumb"><a href="/#work">Work</a></p>
+      <h1 id="case-h">Job application tracker</h1>
+      <p class="lead">A full-stack app for tracking applications from saved to offer, with each employer's H-1B sponsor history and a resume match. Live on Render.</p>
+      <p class="actions"><a class="button" href="https://job-tracker-vwrn.onrender.com">Live app</a><a href="https://github.com/PukarPuri17/job-tracker">Code</a><a href="https://github.com/PukarPuri17/job-tracker/blob/main/DESIGN.md">Design notes</a></p>
+    </div>
+    <div class="case-facts"><p class="score"><s><span class="sr">from </span>267</s> <span class="sr">to </span><b>12.7</b> <span class="score-label">ms, list request median, before and after</span></p><ul class="stack" aria-label="Built with"><li>Java 21</li><li>Spring Boot</li><li>Spring Security</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Docker</li></ul></div>
+  </div>
+</section>
+<div class="concourse case-body">
+  <div class="wrap">
+    <figure class="shot"><img src="/img/job-tracker.webp" width="1600" height="1245" alt="The job tracker with four applications. Each shows an H-1B sponsor badge from the pipeline&#x27;s data and a resume match, for example Strong match, missing Apache Spark and Airflow, for a data engineer role." decoding="async"></figure><div class="brief"><section class="case-sec"><h2>The problem</h2><p>Entry-level postings rarely say whether a company sponsors H-1B visas, and a spreadsheet of applications can't look that up. I wanted one place to track applications that also shows each employer's sponsorship history and how well a posting fits my resume.</p></section><section class="case-sec"><h2>The goal</h2><p>A tracker for the whole hiring process (saved, applied, interviewing, offer, rejected) with a sponsor lookup built on Department of Labor data, and resume matching that never sends a resume to an outside service.</p></section></div><section class="case-sec"><h2>How it's built</h2><div><ul><li>Spring Boot 4 on Java 21, with Spring Security, Spring Data JPA, Bean Validation and Flyway migrations, on PostgreSQL 17.</li><li>A React 19 and TypeScript front end built with Vite, served from the same Docker image.</li><li>Sponsor data for 21,116 employers, exported from the H-1B pipeline and imported as a job: validated in full, applied as a diff in one transaction, skipped when its checksum hasn't changed.</li><li>Resume matching with the all-MiniLM-L6-v2 embedding model, run inside the app with ONNX Runtime.</li><li>Micrometer and Prometheus metrics. GitHub Actions runs the tests on every push and a k6 load test on demand.</li></ul></div></section><section class="case-sec"><h2>Decisions</h2><div><dl><div><dt>A session cookie, not a token in browser storage</dt><dd>The session id lives in an HttpOnly cookie that page scripts can't read, so an XSS bug can't steal it. Every write must echo a CSRF token, passwords are BCrypt hashes, and the session id changes at sign-in.</dd></div><div><dt>Tests on real PostgreSQL, not H2</dt><dd>Full-text search, indexes and collation behave differently in an in-memory database, so the back-end tests run on an embedded PostgreSQL 17.</dd></div><div><dt>Sign-in limits checked before BCrypt</dt><dd>5 attempts per email, then 1 a minute; 30 per client IP, then 1 every 2 seconds. Wrong password and unknown email give the same message, so accounts can't be enumerated.</dd></div><div><dt>Honest sponsor wording</dt><dd>No match means no filings in this quarter, not that the company doesn't sponsor.</dd></div></dl></div></section><section class="case-sec"><h2>Challenges</h2><div><dl><div><dt>A slow list: N+1 queries and a full-table scan</dt><dd>The list ran one sponsor lookup per application, about 333 queries for 200 applications, and each prefix lookup scanned all 21,116 sponsor rows because LIKE couldn't use the index under the database collation. Batched lookups (2 queries per list), a varchar_pattern_ops index and an index-friendly range condition fixed it. Under load the old version was far slower than its single-user time: about 80 queries per request competed for a 5-connection pool.</dd></div></dl></div></section><section class="case-sec"><h2>Testing</h2><div><ul><li>56 back-end tests (JUnit 5 and MockMvc on embedded PostgreSQL 17) and 19 front-end tests (Vitest and Testing Library), run on every push.</li><li>A k6 load test: 20 signed-in users with 60 applications each, loading their lists for 60 seconds. Old and new versions ran one after the other on the same runner, each with a fresh database.</li><li>A separate black-box QA suite found 3 bugs in the app; each was fixed with a regression test.</li></ul></div></section><section class="case-sec"><h2>Results</h2><div><div class="table"><table><caption>List of 200 applications, one user</caption><thead><tr><th scope="col">Measure</th><th scope="col" class=num>Before</th><th scope="col" class=num>After</th></tr></thead><tbody><tr><th scope="row">Median</th><td class="num">267 ms</td><td class="num after">12.7 ms</td></tr><tr><th scope="row">p95</th><td class="num">312 ms</td><td class="num after">17 ms</td></tr><tr><th scope="row">One prefix lookup</th><td class="num">1.6 ms</td><td class="num after">0.15 ms</td></tr></tbody></table></div><div class="table"><table><caption>Under load: 20 users for 60 seconds</caption><thead><tr><th scope="col">Measure</th><th scope="col" class=num>Before</th><th scope="col" class=num>After</th></tr></thead><tbody><tr><th scope="row">Requests per second</th><td class="num">40</td><td class="num after">1,410</td></tr><tr><th scope="row">Median</th><td class="num">450 ms</td><td class="num after">11 ms</td></tr><tr><th scope="row">p95</th><td class="num">534 ms</td><td class="num after">25 ms</td></tr><tr><th scope="row">Errors</th><td class="num">0%</td><td class="num after">0%</td></tr></tbody></table></div><div class="table"><table><caption>Resume matching, ranking quality (NDCG@5, higher is better)</caption><thead><tr><th scope="col">Method</th><th scope="col" class=num>Keywords</th><th scope="col" class=num>As shipped</th></tr></thead><tbody><tr><th scope="row">Score</th><td class="num">0.827</td><td class="num after">0.908</td></tr></tbody></table></div></div></section><section class="case-sec"><h2>Limits</h2><div><ul><li>Matching was scored on a synthetic set I wrote, 12 resumes and 34 postings. It shows the method ranks better than keywords on that set, not how it does on real postings.</li><li>The live demo runs on a free instance that sleeps when idle, so the first visit can take up to a minute.</li></ul></div></section><p class="sources">Every number on this page comes from the project's own documents: <a href="https://github.com/PukarPuri17/job-tracker#readme">README</a>, <a href="https://github.com/PukarPuri17/job-tracker/blob/main/DESIGN.md">Design notes</a>.</p>
+    <p class="next">Next project: <a href="/work/redis.html">Redis-compatible server</a></p>
+  </div>
+</div>
+<section id="contact" class="exit night" aria-labelledby="contact-h">
+  <div class="wrap exit-in">
+    <div>
+      <h2 id="contact-h">Contact</h2>
+      <p class="exit-note">Open to entry-level roles from February 2027. Email is the fastest way to reach me.</p>
+      <a class="email" href="mailto:pukarpuri@gmail.com">pukarpuri@gmail.com</a>
+    </div>
+    <div class="exit-side">
+      <ul class="exit-links"><li><a href="/Pukar_Puri_Resume.pdf">Resume (PDF)</a></li><li><a href="https://github.com/PukarPuri17">GitHub</a></li><li><a href="https://www.linkedin.com/in/pukar-puri-pp2003">LinkedIn</a></li><li><a href="https://public.tableau.com/app/profile/pukar.puri">Tableau Public</a></li></ul>
+      <p class="based">Based in St. Cloud, Minnesota.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap foot-in"><p>&copy; 2026 Pukar Puri</p><p>Stadium photographs by Américo Toledano (CC BY-SA 4.0) and Daniel from Glasgow (CC BY 2.0), adapted. <a href="/credits.html">Photo credits and licences</a></p></div></footer>
+</body>
+</html>
