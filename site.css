@@ -303,7 +303,7 @@ h2 {
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .year { transform-origin: 0 100%; animation: step linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    @keyframes step { from { transform: translateY(1.5rem) scale(0.72); } }
+    @keyframes step { from { transform: scale(0.72); } }
   }
 }
 
@@ -432,7 +432,7 @@ td.after { color: var(--pitch-ink); font-weight: 600; }
   .man b { width: 3.4rem; height: 3.4rem; font-size: 1.15rem; }
   .man span { font-size: 0.8125rem; }
   .climb-photo { height: 62vw; }
-  .climb-photo img { position: static; height: 100%; }
+  .climb-photo img { position: static; height: 100%; object-position: 50% 0; }
   .climb-in { padding-left: var(--gutter); padding-top: 3rem; }
   .tiles-in { order: -1; top: 0; z-index: 1; padding-block: 0.75rem; background: var(--seat-deep); } /* stays in view while skills are tapped */
   .tiles-say { font-size: 1.375rem; margin-bottom: 0.6rem; }
