@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Encrypted chat server: case study by Pukar Puri</title>
 <meta name="description" content="A multi-user terminal chat in Python with sign-in, an RSA-2048 key exchange and Fernet-encrypted messages. 22 automated tests.">
 <meta property="og:type" content="website">
@@ -30,12 +30,12 @@
       <p class="lead">A multi-user terminal chat in Python with sign-in, an RSA-2048 key exchange and Fernet-encrypted messages. 22 automated tests.</p>
       <p class="actions"><a class="button" href="https://github.com/PukarPuri17/securechatsystem">Code</a></p>
     </div>
-    <div class="case-facts"><ul class="stack" aria-label="Built with"><li>Python</li><li>sockets</li><li>threading</li><li>SQLite</li><li>cryptography</li></ul></div>
+    <div class="case-facts"><p class="score"><b>22</b> <span class="score-label">automated tests</span></p><ul class="stack" aria-label="Built with"><li>Python</li><li>sockets</li><li>threading</li><li>SQLite</li><li>cryptography</li></ul></div>
   </div>
 </section>
 <div class="concourse case-body">
   <div class="wrap">
-    <div class="brief"><section class="case-sec"><h2>The problem</h2><p>My first published project: how do you get a message between clients without anyone on the network reading or changing it?</p></section><section class="case-sec"><h2>The goal</h2><p>A chat server where users register and sign in, and every message on the wire is encrypted and tamper-evident.</p></section></div><section class="case-sec"><h2>How it's built</h2><div><ul><li>A threaded socket server that handles many clients at once.</li><li>Each client gets the chat's Fernet key through an RSA-2048 (OAEP) key exchange.</li><li>Fernet adds an HMAC-SHA256 tag to every message, so a changed message is rejected.</li><li>Users stored in SQLite with salted SHA-256 password hashes.</li></ul></div></section><section class="case-sec"><h2>Testing</h2><div><ul><li>22 automated tests.</li></ul></div></section><section class="case-sec"><h2>Limits</h2><div><ul><li>One Fernet key is shared by every client, so messages are encrypted between each client and the server, not end to end between users.</li><li>Salted SHA-256 is fast to compute. For passwords, bcrypt or Argon2 would be the better choice, as the job tracker uses.</li></ul></div></section><p class="sources">Every number on this page comes from the project's own documents: <a href="https://github.com/PukarPuri17/securechatsystem#readme">README</a>, <a href="https://github.com/PukarPuri17/securechatsystem/blob/main/server.py">Server code</a>.</p>
+    <div class="brief"><section class="case-sec"><h2>The problem</h2><p>My first published project: how do you get a message between clients without anyone on the network reading or changing it?</p></section><section class="case-sec"><h2>The goal</h2><p>A chat server where users register and sign in, and every message on the wire is encrypted and tamper-evident.</p></section></div><section class="case-sec"><h2>How it's built</h2><div><ul><li>A threaded socket server that handles many clients at once.</li><li>Each client gets the chat's Fernet key through an RSA-2048 (OAEP) key exchange.</li><li>Fernet adds an HMAC-SHA256 tag to every message, so a changed message is rejected.</li><li>Users stored in SQLite with SHA-256 password hashes.</li></ul></div></section><section class="case-sec"><h2>Testing</h2><div><ul><li>22 automated tests.</li></ul></div></section><section class="case-sec"><h2>Limits</h2><div><ul><li>One Fernet key is shared by every client, so messages are encrypted between each client and the server, not end to end between users.</li><li>Passwords are hashed with SHA-256 and one fixed salt, which is fast to guess against. A slow hash with a salt per user is the right choice; the job tracker uses BCrypt.</li></ul></div></section><p class="sources">Every number on this page comes from the project's own documents: <a href="https://github.com/PukarPuri17/securechatsystem#readme">README</a>, <a href="https://github.com/PukarPuri17/securechatsystem/blob/main/server.py">Server code</a>.</p>
     <p class="next">Next project: <a href="/work/job-tracker.html">Job application tracker</a></p>
   </div>
 </div>

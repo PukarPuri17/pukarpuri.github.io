@@ -5,7 +5,7 @@ client-side JavaScript. GitHub Pages serves the output.
 
 ```
 content/site.json          identity, navigation, journey, skills, writing, contact, photo credits
-content/projects/*.json    one file per project (home rows, case study, role pages)
+content/projects.json      one entry per project (home rows, case study, role pages)
 build.py                   reads content/, writes every page below (python build.py; --check in CI)
 site.css                   the design system: tokens, components, layouts
 fonts/                     self-hosted WOFF2 (SIL Open Font License)
@@ -17,7 +17,7 @@ index.html                 generated: home
 work/<slug>.html           generated: one case study per project
 software.html, data-analyst.html, data-engineer.html, qa.html, it-support.html
                            generated: role pages (same URLs as before the redesign)
-credits.html, 404.html, sitemap.xml   generated
+credits.html, 404.html, sitemap.xml, robots.txt   generated
 ```
 
 Generated files are committed (GitHub Pages serves them as they are). CI runs
@@ -45,7 +45,7 @@ page. Python's standard library is enough (`json`, `html`, `pathlib`).
 | `--rule` | `#cfcabd` | Rules on concourse |
 | `--champagne` | `#cdb57e` | Links and actions on night (9:1) |
 | `--champagne-ink` | `#735d22` | Links on concourse (5.6:1) |
-| `--pitch` | `#56a173` / `--pitch-ink` `#2a6a44` | "After" values in results tables only |
+| `--pitch-ink` | `#2a6a44` | "After" values in results tables only |
 
 Green is used for one meaning (an improved result), so the site never becomes "football green".
 
@@ -54,7 +54,7 @@ Green is used for one meaning (an improved result), so the site never becomes "f
 - **Instrument Sans** (400–600): everything you read.
 
 Scale (rem): 0.875 small, 1.0625 body, 1.25 lead, 1.5 h3, `clamp(2.5, 1.6 + 3vw, 4.25)` h2,
-`clamp(4.5, 13.5vw, 13)` the entrance name. Line length is capped at 66ch for body text.
+`clamp(4.75, 15vw + 1, 14)` the entrance name. Line length is capped at 66ch for body text.
 
 **Spacing.** 0.5, 1, 1.5, 2.5, 4, `clamp(4.5, 3 + 5vw, 7.5)` rem. One content width (`--wrap`,
 84rem with 1.25–3rem gutters) so left and right edges line up on every section.
@@ -63,7 +63,7 @@ Scale (rem): 0.875 small, 1.0625 body, 1.25 lead, 1.5 h3, `clamp(2.5, 1.6 + 3vw,
 (`clamp(9rem, 22vw, 18rem)`), cropped with `object-fit`. Screenshots keep their own ratio, always
 with width and height attributes, so nothing shifts while loading.
 
-**Motion.** One moment: the entrance photo comes up from dark in 900 ms when the page loads,
+**Motion.** One moment: the entrance photo comes up from dark in 1.4 s when the page loads,
 like floodlights. Hover is underline only. With `prefers-reduced-motion` the photo appears at once.
 
 ## Components (functions in build.py)
@@ -79,11 +79,11 @@ like floodlights. Hover is underline only. With `prefers-reduced-motion` the pho
 | `case_study(project)` | work/<slug>.html |
 | `band(photo)` | photo divider between night and concourse |
 
-## Project data model (`content/projects/<slug>.json`)
+## Project data model (one entry in `content/projects.json`)
 
 ```jsonc
 {
-  "slug": "job-tracker",                  // file name and URL: work/job-tracker.html
+  "slug": "job-tracker",                  // URL: work/job-tracker.html
   "title": "Job application tracker",
   "summary": "One sentence for rows and cards.",
   "stack": ["Java 21", "Spring Boot", ...],
@@ -91,18 +91,19 @@ like floodlights. Hover is underline only. With `prefers-reduced-motion` the pho
   "featured": true,                       // results board row (true) or squad (false)
   "order": 10,                            // sort order, lower first
   "score": {"from": "267", "to": "12.7", "label": "ms, list request median"},   // optional
-  "links": [{"label": "Live app", "url": "..."}, {"label": "Code", "url": "..."}],
+  "links": [["Live app", "https://..."], ["Code", "https://..."]],
   "image": {"src": "img/job-tracker.webp", "width": 1600, "height": 1245, "alt": "..."},  // optional
   "case": {                               // every key optional; sections render only if present
     "problem": "...", "goal": "...",
     "architecture": ["...", "..."],
     "decisions": [{"title": "...", "text": "..."}],
     "challenges": [{"title": "...", "text": "..."}],
+    "challenges_title": "Bugs found",     // optional heading override
     "testing": ["..."],
-    "results": {"caption": "...", "head": ["...", "..."], "rows": [["...", "..."]]},
+    "results": [{"caption": "...", "head": ["...", "..."], "rows": [["...", "..."]]}],
     "limits": ["..."]
   },
-  "sources": [{"label": "README", "url": "..."}]   // where every number on the page comes from
+  "sources": [["README", "https://..."]]   // where every number on the page comes from
 }
 ```
 
@@ -110,7 +111,7 @@ Text may use `backticks` for code. Nothing else is interpreted: all text is HTML
 
 ## Adding things later
 
-- **A project:** add `content/projects/<slug>.json` (copy a small one), add its screenshot to `img/`,
+- **A project:** add an entry to `content/projects.json` (copy a small one), add its screenshot to `img/`,
   run `python build.py`. It appears on the home page (row or squad), its role pages and gets a case study.
 - **A piece of writing:** add an entry to `writing` in `site.json`. Entries can point to a page on this
   site or to a write-up in a repository.

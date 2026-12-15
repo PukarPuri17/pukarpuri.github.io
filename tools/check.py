@@ -5,11 +5,13 @@
 
 Exits 1 on any problem and prints each one.
 """
+import concurrent.futures
 import html.parser
+import os
 import pathlib
 import re
+import subprocess
 import sys
-import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = sorted(p for p in ROOT.glob('*.html')) + sorted(ROOT.glob('work/*.html'))
@@ -59,7 +61,8 @@ def main():
                 problems.append(f'{name}: img {img.get("src")} needs alt, width and height')
         for ref in p.refs:
             if ref.startswith(('http://', 'https://')):
-                external.add(ref)
+                if not ref.startswith('https://pukarpuri17.github.io/'):  # own pages are checked as files
+                    external.add(ref.partition('#')[0])
                 continue
             if ref.startswith('mailto:'):
                 continue
@@ -74,12 +77,13 @@ def main():
             elif frag and file.suffix == '.html' and frag not in parsed.get(file, parse(file)).ids:
                 problems.append(f'{name}: missing anchor {ref}')
     if '--external' in sys.argv:
-        for url in sorted(external):
-            req = urllib.request.Request(url, headers={'User-Agent': 'portfolio-link-check'})
-            try:
-                urllib.request.urlopen(req, timeout=20).close()
-            except Exception as e:  # report every failure, keep checking the rest
-                problems.append(f'external {url}: {e}')
+        def fetch(url):  # curl, because --max-time limits the whole request; urllib's timeout is per read
+            r = subprocess.run(['curl', '-sL', '-o', os.devnull, '-A', 'Mozilla/5.0', '--max-time', '150',
+                                '-w', '%{http_code}', url], capture_output=True, text=True)
+            if r.stdout not in ('200', '999'):  # 999 is LinkedIn's answer to every automated request
+                return f'external {url}: HTTP {r.stdout}'
+        with concurrent.futures.ThreadPoolExecutor(6) as pool:
+            problems += filter(None, pool.map(fetch, sorted(external)))
     print('\n'.join(problems) or f'{len(PAGES)} pages OK' + (f', {len(external)} external links OK' if '--external' in sys.argv else ''))
     sys.exit(1 if problems else 0)
 

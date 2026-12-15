@@ -2,7 +2,7 @@
   {
     "slug": "job-tracker",
     "title": "Job application tracker",
-    "summary": "A full-stack app for tracking applications from saved to offer, with each employer's H-1B sponsor history and a resume match. Live on Render.",
+    "summary": "A full-stack app for tracking applications from saved to offer, with each employer's H-1B sponsor history and a resume match. The live app sleeps when idle, so the first visit can take up to two minutes.",
     "stack": ["Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "React", "TypeScript", "Docker"],
     "roles": ["software", "data-engineer", "qa", "it-support"],
     "featured": true,
@@ -22,7 +22,7 @@
       ],
       "decisions": [
         {"title": "A session cookie, not a token in browser storage", "text": "The session id lives in an HttpOnly cookie that page scripts can't read, so an XSS bug can't steal it. Every write must echo a CSRF token, passwords are BCrypt hashes, and the session id changes at sign-in."},
-        {"title": "Tests on real PostgreSQL, not H2", "text": "Full-text search, indexes and collation behave differently in an in-memory database, so the back-end tests run on an embedded PostgreSQL 17."},
+        {"title": "Tests on real PostgreSQL, not H2", "text": "The tests first ran on H2 in PostgreSQL mode, which hid the index and collation problems described below. They now run on an embedded PostgreSQL 17."},
         {"title": "Sign-in limits checked before BCrypt", "text": "5 attempts per email, then 1 a minute; 30 per client IP, then 1 every 2 seconds. Wrong password and unknown email give the same message, so accounts can't be enumerated."},
         {"title": "Honest sponsor wording", "text": "No match means no filings in this quarter, not that the company doesn't sponsor."}
       ],
@@ -44,7 +44,7 @@
       ],
       "limits": [
         "Matching was scored on a synthetic set I wrote, 12 resumes and 34 postings. It shows the method ranks better than keywords on that set, not how it does on real postings.",
-        "The live demo runs on a free instance that sleeps when idle, so the first visit can take up to a minute."
+        "The live demo runs on a free instance that sleeps when idle, so the first visit can take up to two minutes."
       ]
     },
     "sources": [["README", "https://github.com/PukarPuri17/job-tracker#readme"], ["Design notes", "https://github.com/PukarPuri17/job-tracker/blob/main/DESIGN.md"]]
@@ -70,8 +70,8 @@
         "About 60 commands over strings, lists, hashes and sets, with Redis's exact error messages."
       ],
       "decisions": [
-        {"title": "One thread, one event loop", "text": "The same model as Redis. No locks to get wrong, and the bottleneck is the network rather than command execution."},
-        {"title": "Expiry: lazy plus sampled", "text": "A key is deleted when it's read after expiring, and a background sweep samples keys so expired ones don't pile up unread."},
+        {"title": "One thread, one event loop", "text": "The same model as Redis. Every command runs alone, so INCR or a multi-key MSET is atomic with no locks. The cost is that one slow command, such as KEYS over a million keys, stalls every client."},
+        {"title": "Expiry: lazy plus sampled", "text": "A key is deleted when it's read after expiring, and every 100 ms a sweep samples 20 random keys with a TTL so expired ones don't pile up unread."},
         {"title": "Not built, on purpose", "text": "Replication, cluster, MULTI, pub/sub, Lua, sorted sets and RDB snapshots are left out, and the design notes say why."}
       ],
       "challenges": [
@@ -106,7 +106,7 @@
     "score": {"to": "103,500", "label": "certified H-1B cases from 119,207 filings"},
     "links": [["Code", "https://github.com/PukarPuri17/h1b-sponsor-pipeline"]],
     "case": {
-      "problem": "The Department of Labor publishes every H-1B filing, but as quarterly Excel workbooks of about 120,000 rows each, slow to open and not consistent from year to year.",
+      "problem": "The Department of Labor publishes every H-1B filing, but as quarterly Excel workbooks (119,207 rows in FY2026 Q4) whose columns can change from one year to the next.",
       "goal": "A warehouse that answers which employers sponsor entry-level computer science roles, where, and at what salary, and that takes in each new quarter without reprocessing everything.",
       "architecture": [
         "Extract: each workbook is read once and converted to Parquet.",
@@ -196,7 +196,7 @@
     "score": {"to": "7", "label": "defects found in two apps I didn't write, each with a test that reproduces it"},
     "links": [["Code", "https://github.com/PukarPuri17/qa-automation-java"], ["Bug reports", "https://github.com/PukarPuri17/qa-automation-java/blob/main/BUGS.md"]],
     "case": {
-      "problem": "Most QA teams test in Java with Selenium and REST Assured, against software someone else wrote. My other suite tests my own app in Python.",
+      "problem": "My other QA suite tests my own app, in Python. I wanted to test software I didn't write, in Java, with Selenium and REST Assured.",
       "goal": "Automated UI and API tests for a hotel booking REST API and a set of web pages with common UI patterns, with every defect written up with steps, expected and actual results.",
       "architecture": [
         "Page objects for each page, exposing what a user can do; tests never touch locators.",
@@ -229,10 +229,11 @@
     "roles": ["data-analyst", "data-engineer"],
     "featured": false,
     "order": 60,
+    "score": {"to": "1,991", "label": "employers filed entry-level tech applications in one quarter"},
     "links": [["Open the dashboard", "https://public.tableau.com/app/profile/pukar.puri/viz/h1b_entry_level_dashboard/WhoSponsorsCSNewGradsH-1BEntry-LevelTechJobsFY2026Q4"], ["Data", "https://github.com/PukarPuri17/h1b-sponsor-dashboard"]],
     "image": {"src": "img/h1b-dashboard.webp", "width": 1600, "height": 1193, "alt": "Tableau dashboard titled Who Sponsors CS New Grads, with key numbers, filings by job family, pay by wage level, a U.S. map and the top sponsors."},
     "case": {
-      "problem": "New graduates who need sponsorship mostly hear about the biggest sponsors. I wanted to see how spread out entry-level sponsorship really is.",
+      "problem": "The pipeline's tables answer who sponsors entry-level tech roles, but only for someone who can write SQL. I wanted anyone to be able to explore them.",
       "goal": "Answer four questions: which employers file the most entry-level tech applications, which states have the most, how entry-level pay compares with experienced roles, and which job families have the most openings.",
       "architecture": [
         "SQL exports from the pipeline's warehouse into four CSV files.",
@@ -257,6 +258,7 @@
     "roles": ["data-analyst", "data-engineer"],
     "featured": false,
     "order": 70,
+    "score": {"to": "76.7%", "label": "of revenue comes from the top 20% of customers"},
     "links": [["Code and report", "https://github.com/PukarPuri17/retail-customer-analysis"], ["Memo", "https://github.com/PukarPuri17/retail-customer-analysis/blob/main/REPORT.md"]],
     "case": {
       "problem": "A UK online gift retailer, two years of transactions (Online Retail II, UCI, CC BY 4.0). Is the business growing, who are its best customers, and where is it losing them?",
@@ -284,6 +286,7 @@
     "roles": ["data-analyst"],
     "featured": false,
     "order": 80,
+    "score": {"to": "1.25%", "label": "bought after the men's email, against 0.57% with no email"},
     "links": [["Code and write-up", "https://github.com/PukarPuri17/email-campaign-ab-test"]],
     "case": {
       "problem": "A retailer randomly split 64,000 recent customers into a men's email, a women's email and no email, and recorded visits, purchases and spend for two weeks. Which email should it send?",
@@ -294,7 +297,7 @@
       ],
       "results": [
         {"caption": "Each email against no email", "head": ["Measure", "No email", "Men's", "Women's"],
-         "rows": [["Bought", "0.57%", "1.25%", "0.88%"], ["Spend per customer", "$0.65", "$1.42", "$1.08"], ["Extra revenue per 1,000 emails", "", "$770", "$424"]]}
+         "rows": [["Bought", "0.57%", "1.25%", "0.88%"], ["Spend per customer", "$0.65", "$1.42", "$1.08"], ["Extra revenue per 1,000 emails", "baseline", "$770", "$424"]]}
       ],
       "limits": [
         "One campaign over two weeks: nothing about long-term value, unsubscribes or repeat emails.",
@@ -311,6 +314,7 @@
     "roles": ["it-support"],
     "featured": false,
     "order": 90,
+    "score": {"to": "15 / 15", "label": "helpdesk runbook checks pass on the live domain"},
     "links": [["Code and runbooks", "https://github.com/PukarPuri17/ad-home-lab"]],
     "image": {"src": "img/ad-lab-runbook.webp", "width": 1286, "height": 968, "alt": "Windows Server Manager with a PowerShell window listing PASS for every helpdesk runbook check."},
     "case": {
@@ -341,6 +345,7 @@
     "roles": ["software", "qa"],
     "featured": false,
     "order": 100,
+    "score": {"to": "22", "label": "automated tests"},
     "links": [["Code", "https://github.com/PukarPuri17/securechatsystem"]],
     "case": {
       "problem": "My first published project: how do you get a message between clients without anyone on the network reading or changing it?",
@@ -349,12 +354,12 @@
         "A threaded socket server that handles many clients at once.",
         "Each client gets the chat's Fernet key through an RSA-2048 (OAEP) key exchange.",
         "Fernet adds an HMAC-SHA256 tag to every message, so a changed message is rejected.",
-        "Users stored in SQLite with salted SHA-256 password hashes."
+        "Users stored in SQLite with SHA-256 password hashes."
       ],
       "testing": ["22 automated tests."],
       "limits": [
         "One Fernet key is shared by every client, so messages are encrypted between each client and the server, not end to end between users.",
-        "Salted SHA-256 is fast to compute. For passwords, bcrypt or Argon2 would be the better choice, as the job tracker uses."
+        "Passwords are hashed with SHA-256 and one fixed salt, which is fast to guess against. A slow hash with a salt per user is the right choice; the job tracker uses BCrypt."
       ]
     },
     "sources": [["README", "https://github.com/PukarPuri17/securechatsystem#readme"], ["Server code", "https://github.com/PukarPuri17/securechatsystem/blob/main/server.py"]]

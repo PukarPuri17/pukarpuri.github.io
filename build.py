@@ -18,7 +18,7 @@ BY_SLUG = {p['slug']: p for p in PROJECTS}
 PHOTOS = {p['file']: p for p in SITE['photos']}
 YEAR = '2026'
 AFTER_COLUMNS = {'After', 'This server', 'As shipped'}  # results columns shown as the improved value
-CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; "
+CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; "
        "base-uri 'none'; form-action 'none'")
 
 
@@ -330,6 +330,7 @@ def build():
         assert w['project'] in BY_SLUG, f'writing: unknown project {w["project"]}'
     urls = ''.join(f'<url><loc>{SITE["url"]}{"" if k == "index.html" else k}</loc></url>' for k in pages if k != '404.html')
     pages['sitemap.xml'] = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
+    pages['robots.txt'] = f'User-agent: *\nAllow: /\nSitemap: {SITE["url"]}sitemap.xml\n'
     return pages
 
 

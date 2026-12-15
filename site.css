@@ -62,6 +62,7 @@ a:hover { color: var(--champagne); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: -999px; top: 1rem; z-index: 10; background: var(--ivory); color: var(--night); padding: 0.6rem 1rem; }
 .skip:focus { left: 1rem; }
+.skip:hover { color: var(--night); }
 
 h2 {
   font: 700 clamp(2.75rem, 1.6rem + 3.4vw, 5rem)/0.95 var(--display);
@@ -293,6 +294,7 @@ td.after { color: var(--pitch-ink); font-weight: 600; }
 .credits dl { margin-top: 0.75rem; }
 .credits dl > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding-block: 0.3rem; }
 .credits dt { color: var(--muted); }
+.credits dd { overflow-wrap: anywhere; }
 
 /* ---------- small screens ---------- */
 
