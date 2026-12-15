@@ -11,7 +11,7 @@ site.css                   the design system: tokens, components, layouts
 fonts/                     self-hosted WOFF2 (SIL Open Font License)
 img/                       project screenshots (yours) and img/photo/ (licensed stadium photos)
 tools/photos.py            turns a source photo into AVIF + WebP at up to 3 widths
-tools/night.py             turns the daytime drone photo into the night view in the hero
+tools/night.py             turns the sunset drone photo into the night view in the hero
 tools/covers.py            draws pictures for projects with no screen of their own, from README figures
 site.js                    floodlight switch, pitch, role filter, skill picker; the page works without it
 tools/check.py             link, image and page checks (run in CI)

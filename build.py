@@ -356,7 +356,7 @@ def credits_page():
   <div><dt>Changes</dt><dd>{t(p["changes"])}</dd></div></dl></li>''' for p in SITE['photos'])
     body = f'''<section class="case-head night" aria-labelledby="credits-h">
   <div class="wrap"><h1 id="credits-h">Photo credits and licences</h1>
-  <p class="lead">The photographs come from Wikimedia Commons and Unsplash under free licences. Each is changed for this site as listed below. The night view on the home page is a daytime photograph with the lights added. This site has no connection to the stadium or its club.</p></div>
+  <p class="lead">The photographs come from Wikimedia Commons and Pexels under free licences. Each is changed for this site as listed below. The night view on the home page is a sunset photograph with the lights added. This site has no connection to the stadium or its club.</p></div>
 </section>
 <div class="concourse case-body"><div class="wrap">
   <ul class="credits">{rows}</ul>
