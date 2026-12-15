@@ -90,7 +90,7 @@ p, li, dd { text-wrap: pretty; }
 
 
 /* ---------- Sections ---------- */
-main > section { padding-block: var(--space-6); border-top: 1px solid var(--rule); }
+main > section { padding-block: 4.5rem; padding-block: var(--space-6); border-top: 1px solid var(--rule); }
 main > section:first-child { border-top: 0; }
 .section-head { display: grid; gap: var(--space-2); margin-bottom: var(--space-5); max-width: var(--measure); }
 .section-head p { color: var(--muted); }
@@ -148,8 +148,8 @@ figcaption { font-size: var(--t-small); color: var(--muted); }
 .panel p { font-size: var(--t-small); color: var(--muted); }
 
 .bugs { list-style: none; padding: 0; display: grid; gap: var(--space-2); }
-.bugs li { display: grid; grid-template-columns: 5.5rem 1fr; gap: var(--space-2); padding-bottom: var(--space-2); border-bottom: 1px solid var(--rule); }
-.bugs li:last-child { border-bottom: 0; padding-bottom: 0; }
+.bugs li { display: grid; grid-template-columns: 5.5rem 1fr; gap: var(--space-2); }
+.bugs li + li { padding-top: var(--space-2); border-top: 1px solid var(--rule); }
 .bugs b { font-weight: 600; }
 
 /* ---------- Other work (built from cards/ by build_roles.py) ---------- */
