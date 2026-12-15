@@ -145,6 +145,14 @@
 
   /* the nav menu card's small picture */
   .menu-mini { display: grid; place-content: center; font: 400 15px/1.4 var(--font-mono); color: #6fd39a; }
+  /* projects by role */
+  .role-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 20px; }
+  .role-links a { text-decoration: underline; text-underline-offset: 3px; }
+  .role-links a[aria-current] { font-weight: 600; text-decoration: none; }
+  /* a role page is one section as tall as its cards, not the home page's fixed screens */
+  main > section.role-page { height: auto; min-height: 100svh; }
+  main > section.role-page > .wrap { height: auto; }
+  .role-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 </style>
 </head>
 <body>
@@ -175,6 +183,14 @@
               <a href="#projects">Tableau dashboard<span>Who sponsors new grads</span></a>
               <a href="#projects">Retail analysis<span>SQL, Excel, Power BI</span></a>
               <a href="#projects">AD home lab<span>20 users, scripted runbooks</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">By role</p>
+              <a href="software.html">Software engineer</a>
+              <a href="data-analyst.html">Data analyst</a>
+              <a href="data-engineer.html">Data engineer</a>
+              <a href="qa.html">QA engineer</a>
+              <a href="it-support.html">IT support</a>
             </div>
             <a class="menu-card span-3 start-10" href="#tracker">
               <div class="panel menu-mini">73 passed</div>
@@ -355,104 +371,121 @@
       <div class="group">
         <div class="section-head">
           <h2 id="projects-h">Software projects with tests behind them. <span class="muted">Every repo runs its tests in CI.</span></h2>
+          <!-- roles-nav --><nav class="role-links" aria-label="Projects by role"><span class="muted">By role:</span><a href="software.html">Software engineer</a><a href="data-analyst.html">Data analyst</a><a href="data-engineer.html">Data engineer</a><a href="qa.html">QA engineer</a><a href="it-support.html">IT support</a></nav><!-- /roles-nav -->
         </div>
+        <!-- cards:home -->
         <div class="grid">
           <article class="card card--row card--open span-6">
-            <h3><a href="https://github.com/PukarPuri17/h1b-sponsor-pipeline">Cleans 119,207 H-1B filings</a></h3>
-            <p>Excel to Parquet, then DuckDB and SQL models down to an entry-level sponsors mart.</p>
-            <div class="panel">
-              <div class="stage stage--fade-br"><div class="at-corner" style="--ax: 40px; --ay: 48px" data-ui-loop>
-                <div class="ui ui-panel ui-code" data-ui="code">
-                  <div class="ui-code__tabs">
-                    <span class="ui-code__tab is-on"><i class="ui-code__lang">SQL</i>03_mart_entry_level_sponsors.sql</span>
-                  </div>
-                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="3"><span class="k">SELECT</span> employer_key,</span>
-<span class="ui-code__ln" data-n="5">  job_family, worksite_state,</span>
-<span class="ui-code__ln" data-n="7">  <span class="f">count</span>(*) <span class="k">AS</span> certified_filings,</span>
-<span class="ui-code__ln" data-n="15"><span class="k">FROM</span> fct_h1b_certified</span>
-<span class="ui-code__ln is-mark" data-n="16"><span class="k">WHERE</span> pw_wage_level = <span class="n">'I'</span></span>
-<span class="ui-code__ln" data-n="17" data-note="Full-time roles only.">  <span class="k">AND</span> is_full_time</span>
-<span class="ui-code__ln" data-n="19" data-note="Drops wages that are data-entry errors.">  <span class="k">AND</span> annual_wage <span class="k">BETWEEN</span> <span class="n">20000</span></span>
-<span class="ui-code__ln" data-n="">    <span class="k">AND</span> <span class="n">1000000</span></span>
-<span class="ui-code__ln" data-n="20"><span class="k">GROUP BY</span> employer_key,</span>
-<span class="ui-code__ln" data-n="">  job_family, worksite_state</span></code></pre>
-                  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Level I wages: the entry-level filings.</span></div>
-                </div>
-              </div></div>
-            </div>
-          </article>
-          <article class="card card--row card--open span-6">
-            <h3><a href="https://public.tableau.com/app/profile/pukar.puri/viz/h1b_entry_level_dashboard/WhoSponsorsCSNewGradsH-1BEntry-LevelTechJobsFY2026Q4">A dashboard of 1,991 entry-level sponsors</a></h3>
-            <p>On Tableau Public: 1,407 of them filed just once, so small employers matter.</p>
-            <div class="panel">
-              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 300px; --ax: max(24px, 50% - 150px); --ay: 40px; --ay-sm: 24px">
-                <div class="ui ui-panel dash" role="img" aria-label="Median salary for software developers: $112,000 at Level I, $186,465 at Level IV">
-                  <span class="dash__lbl">Median salary, software developers</span>
-                  <span class="dash__row"><span>Level I</span><b>$112,000</b></span><i class="dash__bar" style="--w: 60%"></i>
-                  <span class="dash__row"><span>Level IV</span><b>$186,465</b></span><i class="dash__bar dash__bar--dim" style="--w: 100%"></i>
-                  <span class="dash__lbl">Entry level: 8.6% of certified tech filings</span>
-                </div>
-              </div></div>
-            </div>
-          </article>
-        </div>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open span-6">
-          <h3><a href="https://github.com/PukarPuri17/job-tracker-qa">73 tests on the tracker</a></h3>
-          <p>The QA suite: 59 API tests, 14 Playwright tests and a Locust run at p95 55 ms.</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 300px; --ax: max(24px, 50% - 150px); --ay: 40px; --ay-sm: 24px">
-              <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head"><div class="ui-title">Security checks</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4 of 4</div></div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Access between users</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">CSRF tokens</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">XSS in job notes</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">SQL injection</span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row card--open span-6">
-          <h3><a href="https://github.com/PukarPuri17/ad-home-lab">A Windows domain with 20 users</a></h3>
-          <p>My AD lab: Windows Server 2022 and PowerShell helpdesk runbooks.</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax: 32px; --ay: 40px">
-              <div class="ui ui-panel ui-toggles" data-ui="toggles">
-                <div class="ui-head">
-                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
-                  <div class="ui-title">Group Policy</div>
-                  <span class="ui-spacer"></span>
-                  <div class="ui-meta" data-tg-count>3 of 3 on</div>
-                </div>
-                <ul class="ui-toggles__list">
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Mapped drives</span><span class="ui-tg__sub">One share per department</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Mapped drives"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Screen lock</span><span class="ui-tg__sub">After idle time</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Screen lock"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Logon banner</span><span class="ui-tg__sub">Shown before sign-in</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Logon banner"><i></i></button></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open span-12">
           <h3><a href="https://github.com/PukarPuri17/retail-customer-analysis">Why a retailer's revenue stalled: 1.07M sales analyzed</a></h3>
           <p>SQL cohorts and RFM segments in DuckDB, an Excel KPI workbook and a 2-page Power BI report.</p>
           <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 300px; --ax: max(24px, 50% - 150px); --ay: 40px; --ay-sm: 24px">
-              <div class="ui ui-panel dash" role="img" aria-label="Top 20% of customers drove 77% of revenue; first-time buyers fell 54%">
-                <span class="dash__lbl">Share of revenue</span>
-                <span class="dash__row"><span>Top 20% of customers</span><b>77%</b></span><i class="dash__bar" style="--w: 77%"></i>
-                <span class="dash__row"><span>Other 80%</span><b>23%</b></span><i class="dash__bar dash__bar--dim" style="--w: 23%"></i>
-                <span class="dash__lbl">First-time buyers: down 54% year over year</span>
-              </div>
-            </div></div>
+          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 300px; --ax: max(24px, 50% - 150px); --ay: 40px; --ay-sm: 24px">
+          <div class="ui ui-panel dash" role="img" aria-label="Top 20% of customers drove 77% of revenue; first-time buyers fell 54%">
+          <span class="dash__lbl">Share of revenue</span>
+          <span class="dash__row"><span>Top 20% of customers</span><b>77%</b></span><i class="dash__bar" style="--w: 77%"></i>
+          <span class="dash__row"><span>Other 80%</span><b>23%</b></span><i class="dash__bar dash__bar--dim" style="--w: 23%"></i>
+          <span class="dash__lbl">First-time buyers: down 54% year over year</span>
           </div>
-        </article>
+          </div></div>
+          </div>
+          </article>
+          <article class="card card--row card--open span-6">
+          <h3><a href="https://github.com/PukarPuri17/job-tracker-qa">73 tests on the tracker</a></h3>
+          <p>The QA suite: 59 API tests, 14 Playwright tests and a Locust run at p95 55 ms.</p>
+          <div class="panel">
+          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 300px; --ax: max(24px, 50% - 150px); --ay: 40px; --ay-sm: 24px">
+          <div class="ui ui-panel ui-checks" data-ui="checklist">
+          <div class="ui-checks__head"><div class="ui-title">Security checks</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4 of 4</div></div>
+          <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
+          <ul class="ui-checks__list">
+          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Access between users</span></li>
+          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">CSRF tokens</span></li>
+          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">XSS in job notes</span></li>
+          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">SQL injection</span></li>
+          </ul>
+          </div>
+          </div></div>
+          </div>
+          </article>
+          <article class="card card--row card--open span-6">
+          <h3><a href="https://github.com/PukarPuri17/h1b-sponsor-pipeline">Cleans 119,207 H-1B filings</a></h3>
+          <p>Excel to Parquet, then DuckDB and SQL models down to an entry-level sponsors mart.</p>
+          <div class="panel">
+          <div class="stage stage--fade-br"><div class="at-corner" style="--ax: 40px; --ay: 48px" data-ui-loop>
+          <div class="ui ui-panel ui-code" data-ui="code">
+          <div class="ui-code__tabs">
+          <span class="ui-code__tab is-on"><i class="ui-code__lang">SQL</i>03_mart_entry_level_sponsors.sql</span>
+          </div>
+          <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="3"><span class="k">SELECT</span> employer_key,</span>
+          <span class="ui-code__ln" data-n="5">  job_family, worksite_state,</span>
+          <span class="ui-code__ln" data-n="7">  <span class="f">count</span>(*) <span class="k">AS</span> certified_filings,</span>
+          <span class="ui-code__ln" data-n="15"><span class="k">FROM</span> fct_h1b_certified</span>
+          <span class="ui-code__ln is-mark" data-n="16"><span class="k">WHERE</span> pw_wage_level = <span class="n">'I'</span></span>
+          <span class="ui-code__ln" data-n="17" data-note="Full-time roles only.">  <span class="k">AND</span> is_full_time</span>
+          <span class="ui-code__ln" data-n="19" data-note="Drops wages that are data-entry errors.">  <span class="k">AND</span> annual_wage <span class="k">BETWEEN</span> <span class="n">20000</span></span>
+          <span class="ui-code__ln" data-n="">    <span class="k">AND</span> <span class="n">1000000</span></span>
+          <span class="ui-code__ln" data-n="20"><span class="k">GROUP BY</span> employer_key,</span>
+          <span class="ui-code__ln" data-n="">  job_family, worksite_state</span></code></pre>
+          <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Level I wages: the entry-level filings.</span></div>
+          </div>
+          </div></div>
+          </div>
+          </article>
+          <article class="card card--row card--open span-6">
+          <h3><a href="https://public.tableau.com/app/profile/pukar.puri/viz/h1b_entry_level_dashboard/WhoSponsorsCSNewGradsH-1BEntry-LevelTechJobsFY2026Q4">A dashboard of 1,991 entry-level sponsors</a></h3>
+          <p>On Tableau Public: 1,407 of them filed just once, so small employers matter.</p>
+          <div class="panel">
+          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 300px; --ax: max(24px, 50% - 150px); --ay: 40px; --ay-sm: 24px">
+          <div class="ui ui-panel dash" role="img" aria-label="Median salary for software developers: $112,000 at Level I, $186,465 at Level IV">
+          <span class="dash__lbl">Median salary, software developers</span>
+          <span class="dash__row"><span>Level I</span><b>$112,000</b></span><i class="dash__bar" style="--w: 60%"></i>
+          <span class="dash__row"><span>Level IV</span><b>$186,465</b></span><i class="dash__bar dash__bar--dim" style="--w: 100%"></i>
+          <span class="dash__lbl">Entry level: 8.6% of certified tech filings</span>
+          </div>
+          </div></div>
+          </div>
+          </article>
+          <article class="card card--row card--open span-6">
+          <h3><a href="https://github.com/PukarPuri17/ad-home-lab">A Windows domain with 20 users</a></h3>
+          <p>My AD lab: Windows Server 2022 and PowerShell helpdesk runbooks.</p>
+          <div class="panel">
+          <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax: 32px; --ay: 40px">
+          <div class="ui ui-panel ui-toggles" data-ui="toggles">
+          <div class="ui-head">
+          <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+          <div class="ui-title">Group Policy</div>
+          <span class="ui-spacer"></span>
+          <div class="ui-meta" data-tg-count>3 of 3 on</div>
+          </div>
+          <ul class="ui-toggles__list">
+          <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Mapped drives</span><span class="ui-tg__sub">One share per department</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Mapped drives"><i></i></button></li>
+          <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Screen lock</span><span class="ui-tg__sub">After idle time</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Screen lock"><i></i></button></li>
+          <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Logon banner</span><span class="ui-tg__sub">Shown before sign-in</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Logon banner"><i></i></button></li>
+          </ul>
+          </div>
+          </div></div>
+          </div>
+          </article>
+          <article class="card card--row card--open span-6">
+          <h3><a href="https://github.com/PukarPuri17/securechatsystem">An encrypted multi-user chat server</a></h3>
+          <p>Python sockets and threads, with RSA-2048 key exchange and Fernet encryption.</p>
+          <div class="panel">
+          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 300px; --ax: max(24px, 50% - 150px); --ay: 40px; --ay-sm: 24px">
+          <div class="ui ui-panel ui-checks" data-ui="checklist">
+          <div class="ui-checks__head"><div class="ui-title">22 tests, 4 suites</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4 of 4</div></div>
+          <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
+          <ul class="ui-checks__list">
+          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Database and hashed passwords</span></li>
+          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Encryption, wrong-key decrypt</span></li>
+          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Message framing, 64 KB messages</span></li>
+          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Real TCP integration</span></li>
+          </ul>
+          </div>
+          </div></div>
+          </div>
+          </article>
+        </div>
+        <!-- /cards -->
       </div>
     </div>
   </section>

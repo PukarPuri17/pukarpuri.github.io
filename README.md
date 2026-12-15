@@ -21,27 +21,14 @@ Plain HTML, CSS, and JavaScript, with no frameworks or build step. Hosted on Git
 
 ## Structure
 
-```
-pukarpuri17.github.io/
-├── index.html   # Page content
-├── styles.css   # Styles and themes
-├── script.js    # Mobile menu, theme toggle, scroll effects
-├── Pukar_Puri_Resume.pdf  # Resume download
-└── .nojekyll    # Tells GitHub Pages to serve files as-is
-```
+- `index.html`: the home page
+- `software.html`, `data-analyst.html`, `data-engineer.html`, `qa.html`, `it-support.html`: one page per role, each with its own projects and resume
+- `cards/`: one file per project; its first line lists the pages it appears on
+- `resumes/`: the resume PDF for each role
+- `build_roles.py`: rebuilds the home page's project grid and the role pages from `cards/`
 
-## Run locally
+## Adding a project
 
-```bash
-git clone https://github.com/PukarPuri17/pukarpuri17.github.io.git
-cd pukarpuri17.github.io
-python3 -m http.server 8000   # then open http://localhost:8000
-```
-
-Changes pushed to `main` are published automatically by GitHub Pages.
-
-## Contact
-
-- Email: [pukarpuri@gmail.com](mailto:pukarpuri@gmail.com)
-- LinkedIn: [linkedin.com/in/pukar-puri-pp2003](https://www.linkedin.com/in/pukar-puri-pp2003)
-- GitHub: [github.com/PukarPuri17](https://github.com/PukarPuri17)
+1. Copy a file in `cards/` to `cards/<project>.html` and edit it.
+2. Set its first line to the pages it belongs on, for example `<!-- roles: home data-analyst data-engineer -->`.
+3. Run `python build_roles.py`, then commit.

@@ -1,0 +1,25 @@
+<!-- roles: home software data-analyst data-engineer qa -->
+<article class="card card--row card--open">
+<h3><a href="https://github.com/PukarPuri17/h1b-sponsor-pipeline">Cleans 119,207 H-1B filings</a></h3>
+<p>Excel to Parquet, then DuckDB and SQL models down to an entry-level sponsors mart.</p>
+<div class="panel">
+<div class="stage stage--fade-br"><div class="at-corner" style="--ax: 40px; --ay: 48px" data-ui-loop>
+<div class="ui ui-panel ui-code" data-ui="code">
+<div class="ui-code__tabs">
+<span class="ui-code__tab is-on"><i class="ui-code__lang">SQL</i>03_mart_entry_level_sponsors.sql</span>
+</div>
+<pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="3"><span class="k">SELECT</span> employer_key,</span>
+<span class="ui-code__ln" data-n="5">  job_family, worksite_state,</span>
+<span class="ui-code__ln" data-n="7">  <span class="f">count</span>(*) <span class="k">AS</span> certified_filings,</span>
+<span class="ui-code__ln" data-n="15"><span class="k">FROM</span> fct_h1b_certified</span>
+<span class="ui-code__ln is-mark" data-n="16"><span class="k">WHERE</span> pw_wage_level = <span class="n">'I'</span></span>
+<span class="ui-code__ln" data-n="17" data-note="Full-time roles only.">  <span class="k">AND</span> is_full_time</span>
+<span class="ui-code__ln" data-n="19" data-note="Drops wages that are data-entry errors.">  <span class="k">AND</span> annual_wage <span class="k">BETWEEN</span> <span class="n">20000</span></span>
+<span class="ui-code__ln" data-n="">    <span class="k">AND</span> <span class="n">1000000</span></span>
+<span class="ui-code__ln" data-n="20"><span class="k">GROUP BY</span> employer_key,</span>
+<span class="ui-code__ln" data-n="">  job_family, worksite_state</span></code></pre>
+<div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Level I wages: the entry-level filings.</span></div>
+</div>
+</div></div>
+</div>
+</article>
