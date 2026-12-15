@@ -33,16 +33,17 @@
   },
   "journey": [
     {"year": "2023", "what": "Started computer science at St. Cloud State",
-     "text": "Spring semester. I joined Chartwells, the campus dining team, the same January and worked there alongside classes."},
-    {"year": "2024", "what": "Promoted to student supervisor",
-     "text": "From dining associate to running shifts at Chartwells."},
-    {"year": "2025", "what": "Ran three campus outlets at once",
-     "text": "Scheduled 10 to 15 staff at each."},
+     "text": "Spring semester, beginning with Elements of Computing."},
+    {"year": "2024", "what": "Learned to program properly",
+     "text": "Computer Science 1 and 2, computer architecture and discrete mathematics."},
+    {"year": "2025", "what": "Went below the surface",
+     "text": "Operating systems, software systems and a second architecture course, with statistics and linear algebra for the data side."},
     {"year": "2026", "what": "B.S. Computer Science",
-     "text": "Graduated in December with a 3.40 GPA and three semesters on the Dean's List. Data structures, databases, operating systems and distributed systems."},
+     "text": "A 4.0 spring with distributed systems, algorithms and programming languages. Then databases, neural networks and object-oriented development, and graduation in December. 3.40 GPA, Dean's List three semesters."},
     {"year": "2027", "what": "Available from February",
      "text": "Entry-level software, data, QA or IT support roles, anywhere in the U.S."}
   ],
+  "journey_note": "I also worked in campus dining alongside classes, from January 2023 to August 2026, and was promoted to student supervisor.",
   "skills": [
     {"group": "Languages", "items": ["Java", "Python", "TypeScript", "SQL", "PowerShell", "Bash"]},
     {"group": "Back end", "items": ["Spring Boot", "Spring Security", "Spring Data JPA", "Flyway", "REST APIs"]},

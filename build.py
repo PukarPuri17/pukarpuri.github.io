@@ -235,7 +235,7 @@ def home():
 </section>
 <section id="journey" class="climb" aria-labelledby="journey-h">
   <div class="climb-photo" aria-hidden="true">{photo('steps', sizes='(max-width: 52rem) 100vw, 45vw')}</div>
-  <div class="climb-in"><h2 id="journey-h">Journey</h2><ol class="journey">{journey}</ol></div>
+  <div class="climb-in"><h2 id="journey-h">Journey</h2><ol class="journey">{journey}</ol><p class="aside">{t(SITE["journey_note"])}</p></div>
 </section>
 <section id="skills" class="stand" aria-labelledby="skills-h">
   <div class="stand-photo" aria-hidden="true">{photo('stand')}</div>
