@@ -1,345 +1,103 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="arrow" data-motion>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pukar Puri: software engineer portfolio</title>
-<meta name="description" content="Full-stack Java and React apps, shipped and tested. My live job tracker passes 73 outside tests.">
+<meta name="description" content="Full-stack Java and React, a Redis-compatible server, and the tests behind them, each measured.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pukar Puri: software engineer portfolio">
-<meta property="og:description" content="Full-stack Java and React apps, shipped and tested. My live job tracker passes 73 outside tests.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:description" content="Full-stack Java and React, a Redis-compatible server, and the tests behind them, each measured.">
+<meta property="og:image" content="https://pukarpuri17.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0d14">
 <link rel="canonical" href="https://pukarpuri17.github.io/software.html">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16191f" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
-  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
-  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
-  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
-  --font-display: "Onest", system-ui, sans-serif;
-  --font-text: "Onest", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.04em;
-}
-</style>
-<link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
-<link rel="stylesheet" href="assets/ui/code/fragment.css">
-<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
-<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
-<link rel="stylesheet" href="assets/diagrams/diagram.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
-<style>
-  /* browser surfaces in the palette */
-  ::selection { background: var(--p-accent); color: var(--p-accent-ink); }
-  html { caret-color: var(--p-accent); scrollbar-color: #2a3242 var(--p-bg); }
-
-  /* hero collage: the projects' own UI, sized in % of the collage, text in container units */
-  .ly-collage { container-type: inline-size; }
-  .ly-collage .ly-piece { box-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 24px 48px -20px rgb(0 0 0 / .6); border: 1px solid rgb(233 237 243 / .08); }
-  .pc { font: 400 max(13px, 2cqw)/1.35 var(--font-text); }
-  .ly-collage .pc-dark { background: #131824; color: #e9edf3; }
-  .ly-collage .pc-light { background: #f4f6f9; color: #0a0d14; }
-  .pc-pad { padding: 3cqw 3.4cqw; display: grid; gap: 1.6cqw; align-content: start; }
-  .pc .lbl { color: #8891a1; font-size: max(13px, 1.7cqw); }
-  .pc-light .lbl { color: #54575f; }
-  .pc b { font-weight: 500; }
-  .pc .ln { display: flex; justify-content: space-between; align-items: center; gap: 2cqw; padding-top: 1.4cqw; border-top: 1px solid rgb(136 145 161 / .2); }
-  .pc .chip { font-size: max(13px, 1.6cqw); padding: .3cqw 1.2cqw; border-radius: 99px; background: rgb(90 185 252 / .16); color: #5ab9fc; white-space: nowrap; }
-  .pc-light .chip { background: #dcebf8; color: #0b5c99; }
-  .pc .mono { font-family: var(--font-mono); font-size: max(13px, 1.8cqw); }
-  .pc .ok { color: #6fd39a; }
-  .pc .big { font: 400 7cqw/1 var(--font-display); letter-spacing: -0.03em; }
-  .pc .bar { height: 2.6cqw; border-radius: .6cqw; background: #5ab9fc; }
-  .pc-light .bar { background: #0b5c99; }
-  .pc .bar.dim { background: #c3ccd8; }
-  .pc .kw { color: #5ab9fc; }
-  .pc-light .kw { color: #0b5c99; }
-  @media (max-width: 639px) { .pc .hide-sm { display: none; } }
-
-  /* app frame (sections-library, app-frame) */
-  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-  @media (max-width: 1023px) {
-    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-    .app > .app__pane--list { max-height: 252px; }
-    .app > .app__pane--list::after { display: none; }
-    .app .ui-win__side { display: none; }
-    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
-  }
-  @media (max-width: 639px) {
-    .app.ui { grid-template-rows: minmax(0, 1fr); }
-    .app > .app__pane--list { display: none; }
-    .app > .app__pane + .app__pane { border-top: 0; }
-  }
-
-  /* one panel height for the project bento */
-  #projects .panel { --p-h: 300px; }
-  @media (max-width: 1279px) { #projects .panel { --p-h: 220px; } }
-  @media (min-width: 640px) and (max-width: 1023px) { #projects .grid > .card { grid-column: 1 / -1; } #projects .panel { --p-h: 18vh; } }
-  #proof .mo-la__sub { color: var(--p-ink); }
-  @media (max-width: 639px) { #projects .panel { --p-h: 130px; } }
-
-  /* below desktop the statement screen also lists the repos and their test counts */
-  .repo-list { display: none; }
-  @media (max-width: 1279px) {
-    .repo-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-6); margin-top: var(--s-7); padding: 0; list-style: none; }
-    .repo-list a { display: grid; gap: 4px; text-decoration: none; color: var(--p-ink); }
-    .repo-list span { font: 400 15px/1.4 var(--font-mono); color: var(--p-muted); }
-  }
-  @media (max-width: 1023px) { .repo-list { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 639px) { .hide-sm { display: none; } }
-  @media (max-width: 1279px) { .desk-only { display: none; } }
-  @media (max-width: 1279px) { #background .ic-cell__meta { display: none; } }
-  /* a phone: four tools a row, each tile over its name */
-  #background .rows > li { border-bottom: 0; }
-  @media (min-width: 640px) and (max-width: 1023px) { #background .group .grid > [class*='span-'] { grid-column: 1 / -1; } }
-  @media (max-width: 1023px) { #projects .ui-code__hint { display: none; } }
-  @media (max-width: 1279px) { #background .ic-cell { justify-items: center; text-align: center; gap: 6px; padding: 12px 4px; } #background .ic-cell__name { font-size: 13px; overflow-wrap: anywhere; } }
-  @media (max-width: 639px) {
-    #background .ic-grid--cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    #background .ic-cell__name { font-size: 13px; }
-  }
-
-  /* the dashboard card's chart (no kit fragment draws two labelled bars) */
-  .dash { display: grid; gap: 10px; padding: 20px; font: 400 14px/1.35 var(--font-text); }
-  .dash__lbl { color: var(--u-muted, #8891a1); font-size: 13px; }
-  .dash__row { display: flex; justify-content: space-between; }
-  .dash__row b { font-weight: 500; font-variant-numeric: tabular-nums; }
-  .dash__bar { display: block; height: 10px; width: var(--w); border-radius: 3px; background: var(--p-accent); }
-  .dash__bar--dim { background: rgb(136 145 161 / .45); }
-
-  /* a phone: a row's dates sit under its name, so its line keeps the full width */
-  @media (max-width: 639px) {
-    #background .rows > li { grid-template-columns: minmax(0, 1fr); }
-    #background .rows__value { grid-column: 1; grid-row: 2; text-align: left; max-width: none; }
-    #projects .card h3 a { display: inline-flex; align-items: center; min-height: 44px; }
-  }
-
-  /* the nav menu card's small picture */
-  .menu-mini { display: grid; place-content: center; font: 400 15px/1.4 var(--font-mono); color: #6fd39a; }
-  /* projects by role */
-  .role-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 20px; }
-  .role-links a { text-decoration: underline; text-underline-offset: 3px; }
-  .role-links a[aria-current] { font-weight: 600; text-decoration: none; }
-  /* a role page is one section as tall as its cards, not the home page's fixed screens */
-  main > section.role-page { height: auto; min-height: 100svh; }
-  main > section.role-page > .wrap { height: auto; }
-  .role-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<!-- type: software (a developer's portfolio: the work shown as running software)
-     deal: hero triptych, palette blue-black-cornflower, type onest, nav nav-mega, close close-type, footer footer-columns,
-           rhythm surface-pairs, buttons arrow, mark arc, ground sky
-     palette: a near-black ground with one sky-blue accent answers the terminal and editor this work lives in.
-     moments: letters-assemble in #proof -->
-
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Pukar Puri</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="index.html#projects">Projects <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Software</p>
-              <a href="index.html#tracker">Job tracker<span>Live app with H-1B lookup</span></a>
-              <a href="index.html#tracker">QA suite<span>73 tests, 3 bugs caught</span></a>
-              <a href="index.html#projects">SecureChat<span>Encrypted multi-user chat</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Data and IT</p>
-              <a href="index.html#system">Data pipeline<span>119,207 filings cleaned</span></a>
-              <a href="index.html#projects">Tableau dashboard<span>Who sponsors new grads</span></a>
-              <a href="index.html#projects">Retail analysis<span>SQL, Excel, Power BI</span></a>
-              <a href="index.html#projects">AD home lab<span>20 users, scripted runbooks</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">By role</p>
-              <a href="software.html">Software engineer</a>
-              <a href="data-analyst.html">Data analyst</a>
-              <a href="data-engineer.html">Data engineer</a>
-              <a href="qa.html">QA engineer</a>
-              <a href="it-support.html">IT support</a>
-            </div>
-            <a class="menu-card span-3 start-10" href="index.html#tracker">
-              <div class="panel menu-mini">73 passed</div>
-              <span class="t-card">Job tracker QA</span>
-              <span class="t-small muted">Run in CI on every push</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="index.html#tracker">Tracker</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#system">Pipeline</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#background">Background</a></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="index.html">Pukar Puri</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#background">Background</a>
+      <a href="https://github.com/PukarPuri17">GitHub</a>
+      <!-- roles-nav --><details class="menu"><summary>Resumes</summary><ul><li><a href="Pukar_Puri_Resume.pdf">General resume (PDF)</a></li><li class="menu-sep"><a href="software.html" aria-current="page">Software engineer</a></li><li><a href="data-analyst.html">Data analyst</a></li><li><a href="data-engineer.html">Data engineer</a></li><li><a href="qa.html">QA engineer</a></li><li><a href="it-support.html">IT support</a></li></ul></details><!-- /roles-nav -->
     </nav>
-    <div class="nav__actions">
-      <a class="nav__link" href="resumes/Pukar_Puri_Resume_Software_Engineer.pdf">Resume</a>
-      <a class="btn btn--primary" href="mailto:pukarpuri@gmail.com">Email Pukar</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </header>
 
-<main id="top">
-  <section class="section ground-surface role-page" id="projects" aria-labelledby="projects-h" data-enter>
+<main id="main">
+  <section aria-labelledby="role-h">
     <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <p class="t-label"><a href="index.html">Pukar Puri</a> / Software engineer</p>
-          <h1 id="projects-h">Software engineering projects</h1>
-          <p>Full-stack Java and React apps, shipped and tested. My live job tracker passes 73 outside tests.</p>
-          <div class="role-actions"><a class="btn btn--primary" href="resumes/Pukar_Puri_Resume_Software_Engineer.pdf">Download my software engineer resume</a><a class="btn btn--secondary" href="mailto:pukarpuri@gmail.com">Email Pukar</a></div>
-          <nav class="role-links" aria-label="Projects by role"><span class="muted">By role:</span><a href="software.html" aria-current="page">Software engineer</a><a href="data-analyst.html">Data analyst</a><a href="data-engineer.html">Data engineer</a><a href="qa.html">QA engineer</a><a href="it-support.html">IT support</a></nav>
-        </div>
-        <div class="grid">
-          <article class="card card--row card--open span-6">
-          <h3><a href="https://github.com/PukarPuri17/job-tracker">A live job tracker with H-1B sponsor lookup</a></h3>
-          <p>Spring Boot, PostgreSQL and React in one Docker image, <a href="https://job-tracker-vwrn.onrender.com">live on Render</a>.</p>
-          <div class="panel">
-          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 300px; --ax: max(24px, 50% - 150px); --ay: 40px; --ay-sm: 24px">
-          <div class="ui ui-panel ui-checks" data-ui="checklist">
-          <div class="ui-checks__head"><div class="ui-title">Shipped</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4 of 4</div></div>
-          <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
-          <ul class="ui-checks__list">
-          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Session cookies, CSRF, BCrypt</span></li>
-          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Flyway-versioned PostgreSQL</span></li>
-          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">21,116 sponsor employers loaded</span></li>
-          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">48 tests in CI</span></li>
-          </ul>
-          </div>
-          </div></div>
-          </div>
-          </article>
-          <article class="card card--row card--open span-6">
-          <h3><a href="https://github.com/PukarPuri17/job-tracker-qa">73 tests on the tracker</a></h3>
-          <p>The QA suite: 59 API tests, 14 Playwright tests and a Locust run at p95 55 ms.</p>
-          <div class="panel">
-          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 300px; --ax: max(24px, 50% - 150px); --ay: 40px; --ay-sm: 24px">
-          <div class="ui ui-panel ui-checks" data-ui="checklist">
-          <div class="ui-checks__head"><div class="ui-title">Security checks</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4 of 4</div></div>
-          <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
-          <ul class="ui-checks__list">
-          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Access between users</span></li>
-          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">CSRF tokens</span></li>
-          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">XSS in job notes</span></li>
-          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">SQL injection</span></li>
-          </ul>
-          </div>
-          </div></div>
-          </div>
-          </article>
-          <article class="card card--row card--open span-6">
-          <h3><a href="https://github.com/PukarPuri17/h1b-sponsor-pipeline">Cleans 119,207 H-1B filings</a></h3>
-          <p>Excel to Parquet, then DuckDB and SQL models down to an entry-level sponsors mart.</p>
-          <div class="panel">
-          <div class="stage stage--fade-br"><div class="at-corner" style="--ax: 40px; --ay: 48px" data-ui-loop>
-          <div class="ui ui-panel ui-code" data-ui="code">
-          <div class="ui-code__tabs">
-          <span class="ui-code__tab is-on"><i class="ui-code__lang">SQL</i>03_mart_entry_level_sponsors.sql</span>
-          </div>
-          <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="3"><span class="k">SELECT</span> employer_key,</span>
-          <span class="ui-code__ln" data-n="5">  job_family, worksite_state,</span>
-          <span class="ui-code__ln" data-n="7">  <span class="f">count</span>(*) <span class="k">AS</span> certified_filings,</span>
-          <span class="ui-code__ln" data-n="15"><span class="k">FROM</span> fct_h1b_certified</span>
-          <span class="ui-code__ln is-mark" data-n="16"><span class="k">WHERE</span> pw_wage_level = <span class="n">'I'</span></span>
-          <span class="ui-code__ln" data-n="17" data-note="Full-time roles only.">  <span class="k">AND</span> is_full_time</span>
-          <span class="ui-code__ln" data-n="19" data-note="Drops wages that are data-entry errors.">  <span class="k">AND</span> annual_wage <span class="k">BETWEEN</span> <span class="n">20000</span></span>
-          <span class="ui-code__ln" data-n="">    <span class="k">AND</span> <span class="n">1000000</span></span>
-          <span class="ui-code__ln" data-n="20"><span class="k">GROUP BY</span> employer_key,</span>
-          <span class="ui-code__ln" data-n="">  job_family, worksite_state</span></code></pre>
-          <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Level I wages: the entry-level filings.</span></div>
-          </div>
-          </div></div>
-          </div>
-          </article>
-          <article class="card card--row card--open span-6">
-          <h3><a href="https://github.com/PukarPuri17/securechatsystem">An encrypted multi-user chat server</a></h3>
-          <p>Python sockets and threads, with RSA-2048 key exchange and Fernet encryption.</p>
-          <div class="panel">
-          <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max: 300px; --ax: max(24px, 50% - 150px); --ay: 40px; --ay-sm: 24px">
-          <div class="ui ui-panel ui-checks" data-ui="checklist">
-          <div class="ui-checks__head"><div class="ui-title">22 tests, 4 suites</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4 of 4</div></div>
-          <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
-          <ul class="ui-checks__list">
-          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Database and hashed passwords</span></li>
-          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Encryption, wrong-key decrypt</span></li>
-          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Message framing, 64 KB messages</span></li>
-          <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Real TCP integration</span></li>
-          </ul>
-          </div>
-          </div></div>
-          </div>
-          </article>
-        </div>
+      <div class="role-head">
+        <p class="crumb"><a href="index.html">Pukar Puri</a> / Software engineer</p>
+        <h1 id="role-h">Software engineering projects</h1>
+        <p class="lead">Full-stack Java and React, a Redis-compatible server, and the tests behind them, each measured.</p>
+        <div class="actions"><a class="button" href="resumes/Pukar_Puri_Resume_Software_Engineer.pdf">Download my software engineer resume</a><a href="mailto:pukarpuri@gmail.com">pukarpuri@gmail.com</a></div>
       </div>
+      <div class="entries">
+        <article class="entry">
+        <h2><a href="https://github.com/PukarPuri17/job-tracker">Job application tracker with H-1B sponsor lookup</a></h2>
+        <p>Java 21, Spring Boot, PostgreSQL and React with TypeScript in one Docker image, live on Render.</p>
+        <ul>
+        <li>Fixed an N+1 query and a full-table scan: the list went from a median of 267 ms to 12.7 ms, and from 40 to 1,410 requests per second under load.</li>
+        <li>Resume matching with a small embedding model that runs inside the app, with no outside API.</li>
+        <li>Tests run on a real PostgreSQL in CI on every push.</li>
+        </ul>
+        <figure><img src="img/job-tracker.webp" width="1600" height="1245" loading="lazy" alt="The job tracker with four applications, each showing an H-1B sponsor badge and a resume match."></figure>
+        <p class="links"><a href="https://job-tracker-vwrn.onrender.com">Live app</a><a href="https://github.com/PukarPuri17/job-tracker">Code</a><a href="https://github.com/PukarPuri17/job-tracker/blob/main/DESIGN.md">Design notes</a></p>
+        </article>
+        <article class="entry">
+        <h2><a href="https://github.com/PukarPuri17/redis-clone-java">A Redis-compatible server in Java</a></h2>
+        <p>About 60 Redis commands on a single-threaded, non-blocking event loop that real Redis clients can use.</p>
+        <ul>
+        <li>A parser that handles commands split across reads, pipelining and binary values.</li>
+        <li>Benchmarked against Redis 7.4 on the same machine with redis-benchmark: on par there, with the limits written up.</li>
+        <li>49 tests on every push, with expiry tested on a fake clock.</li>
+        </ul>
+        <p class="links"><a href="https://github.com/PukarPuri17/redis-clone-java">Code and benchmark</a></p>
+        </article>
+        <article class="entry">
+        <h2><a href="https://github.com/PukarPuri17/job-tracker-qa">QA suite for the job tracker</a></h2>
+        <p>Black-box tests against the deployed tracker, kept in their own repository.</p>
+        <ul>
+        <li>59 API and security tests in pytest, 14 Playwright browser tests and a Locust load test.</li>
+        <li>Found three real bugs, each written up and fixed with a regression test.</li>
+        </ul>
+        <p class="links"><a href="https://github.com/PukarPuri17/job-tracker-qa">Code</a><a href="https://github.com/PukarPuri17/job-tracker-qa/blob/main/BUGS.md">Bug reports</a></p>
+        </article>
+        <article class="entry">
+        <h2><a href="https://github.com/PukarPuri17/h1b-sponsor-pipeline">H-1B sponsor data pipeline</a></h2>
+        <p>Department of Labor Excel files to Parquet, then DuckDB and SQL models down to an entry-level sponsors table.</p>
+        <ul>
+        <li>119,207 filings in, 103,500 certified H-1B cases after filtering and removing duplicates.</li>
+        <li>Data-quality tests on the real warehouse, run in CI on every push and weekly.</li>
+        </ul>
+        <p class="links"><a href="https://github.com/PukarPuri17/h1b-sponsor-pipeline">Code</a></p>
+        </article>
+        <article class="entry">
+        <h2><a href="https://github.com/PukarPuri17/securechatsystem">An encrypted multi-user chat server</a></h2>
+        <p>Python sockets and threads, with an RSA-2048 key exchange and Fernet encryption on every message.</p>
+        <ul>
+        <li>Fernet adds an HMAC tag to every message, so tampering is detected. 22 automated tests.</li>
+        </ul>
+        <p class="links"><a href="https://github.com/PukarPuri17/securechatsystem">Code</a></p>
+        </article>
+      </div>
+      <p class="role-others">Other roles: <a href="data-analyst.html">Data analyst</a><a href="data-engineer.html">Data engineer</a><a href="qa.html">QA engineer</a><a href="it-support.html">IT support</a></p>
     </div>
   </section>
 </main>
 
-<footer class="footer closing g2m" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Email Pukar</h2>
-        <p>Open to software, data, QA and IT roles from February 2027, anywhere in the U.S. F-1 OPT, STEM OPT eligible.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="mailto:pukarpuri@gmail.com">Email Pukar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Pukar Puri</a>
-          <p class="footer__lede">Software, data, QA and IT engineer in St. Cloud, Minnesota.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="index.html#tracker">Job tracker</a></li><li><a href="index.html#system">Pipeline</a></li><li><a href="index.html#projects">Projects</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>About</h3><ul><li><a href="index.html#background">Background</a></li><li><a href="index.html#proof">Tests</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:pukarpuri@gmail.com">Email Pukar</a></li><li><a href="resumes/Pukar_Puri_Resume_Software_Engineer.pdf">Resume (PDF)</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Elsewhere</h3><ul><li><a href="https://github.com/PukarPuri17">GitHub</a></li><li><a href="https://www.linkedin.com/in/pukar-puri-pp2003">LinkedIn</a></li><li><a href="https://public.tableau.com/app/profile/pukar.puri">Tableau Public</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Pukar Puri. Product names and logos are trademarks of their owners.</span>
-      </div>
-    </div>
-  </div>
+<footer class="site-footer">
+  <div class="wrap">&copy; 2026 Pukar Puri</div>
 </footer>
-
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
 </body>
 </html>
