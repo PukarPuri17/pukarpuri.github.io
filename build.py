@@ -18,7 +18,7 @@ BY_SLUG = {p['slug']: p for p in PROJECTS}
 PHOTOS = {p['file']: p for p in SITE['photos']}
 YEAR = '2026'
 AFTER_COLUMNS = {'After', 'This server', 'As shipped'}  # results columns shown as the improved value
-CSP = ("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; "
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; "
        "base-uri 'none'; form-action 'none'")
 
 
@@ -36,14 +36,21 @@ def link(label, url, cls=''):
     return f'<a{c} href="{a(url)}">{t(label)}</a>'
 
 
-def photo(name, priority=False):
-    """A decorative photo made by tools/photos.py: AVIF with WebP fallback, 800/1400/2200 px wide."""
+def photo(name, priority=False, sizes='100vw'):
+    """A decorative photo made by tools/photos.py: AVIF with WebP fallback, up to 2200 px wide."""
     w, h = PHOTOS[name]['size']  # of the 1400 px file
-    srcset = lambda kind: ', '.join(f'/img/photo/{name}-{x}.{kind} {x}w' for x in (800, 1400, 2200))
+    widths = [x for x in (800, 1400, 2200) if (ROOT / f'img/photo/{name}-{x}.webp').exists()]
+    srcset = lambda kind: ', '.join(f'/img/photo/{name}-{x}.{kind} {x}w' for x in widths)
     load = 'fetchpriority="high"' if priority else 'loading="lazy"'
-    return (f'<picture><source type="image/avif" srcset="{srcset("avif")}" sizes="100vw">'
-            f'<img src="/img/photo/{name}-1400.webp" srcset="{srcset("webp")}" sizes="100vw" '
+    return (f'<picture><source type="image/avif" srcset="{srcset("avif")}" sizes="{sizes}">'
+            f'<img src="/img/photo/{name}-1400.webp" srcset="{srcset("webp")}" sizes="{sizes}" '
             f'width="{w}" height="{h}" alt="" {load} decoding="async"></picture>')
+
+
+def cover(p, alt=True):
+    im = p['image']
+    return (f'<img src="/{im["src"]}" width="{im["width"]}" height="{im["height"]}" alt="{a(im["alt"]) if alt else ""}" '
+            f'loading="lazy" decoding="async">')
 
 
 # ---------- page frame ----------
@@ -65,7 +72,7 @@ def header(current_role=None):
 
 def footer():
     authors = sorted({(p['author'].split(',')[0], p['license']) for p in SITE['photos']})
-    who = ' and '.join(f'{t(n)} ({l})' for n, l in authors)
+    who = ', '.join(f'{t(n)} ({l})' for n, l in authors)
     return (f'<footer class="foot"><div class="wrap foot-in"><p>&copy; {YEAR} {t(SITE["name"])}</p>'
             f'<p>Stadium photographs by {who}, adapted. <a href="/credits.html">Photo credits and licences</a></p></div></footer>')
 
@@ -92,6 +99,7 @@ def page(path, title, description, body, current_role=None):
 <meta name="theme-color" content="#15181a">
 {fonts}
 <link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -108,26 +116,65 @@ def page(path, title, description, body, current_role=None):
 # ---------- components ----------
 
 def score(p):
-    s = p.get('score')
-    if not s:
-        return f'<p class="score score-none">{t(p["summary"])}</p>'
+    s = p['score']
     before = f'<s><span class="sr">from </span>{t(s["from"])}</s> <span class="sr">to </span>' if 'from' in s else ''
     return f'<p class="score">{before}<b>{t(s["to"])}</b> <span class="score-label">{t(s["label"])}</span></p>'
 
 
 def result_row(p, level='h3'):
-    return (f'<li class="row"><div class="row-name"><{level}><a href="/work/{p["slug"]}.html">{t(p["title"])}</a></{level}>'
+    return (f'<li class="row {p["line"]}"><div class="row-pic">{cover(p, alt=False)}</div><div class="row-name"><{level}><a href="/work/{p["slug"]}.html">{t(p["title"])}</a></{level}>'
             f'<p>{t(", ".join(p["stack"]))}</p></div>{score(p)}<span class="row-cue" aria-hidden="true">Case study</span></li>')
 
 
-def squad(projects, level='h3'):
-    items = ''.join(f'<li><{level}><a href="/work/{p["slug"]}.html">{t(p["title"])}</a></{level}>'
-                    f'<p>{t(", ".join(p["stack"][:4]))}</p></li>' for p in projects)
-    return f'<ul class="squad">{items}</ul>'
+def passes():
+    """Links between projects, readable from both ends: {slug: [(other slug, sentence)]}."""
+    out = {p['slug']: [] for p in PROJECTS}
+    for p in PROJECTS:
+        for to, why in p['passes']:
+            out[p['slug']].append((to, f'{p["short"]} {why}'))
+            out[to].append((p['slug'], f'{p["short"]} {why}'))
+    return out
 
 
-def band(name, cls):
-    return f'<div class="band {cls}" aria-hidden="true">{photo(name)}</div>'
+def pitch():
+    """The projects as a formation: one row per line of SITE['lines'], one marker per project."""
+    links = passes()
+    rows = ''
+    for key, label in SITE['lines'].items():
+        men = ''.join(f'<li><a class="man" href="#p-{p["slug"]}" data-slug="{p["slug"]}" data-roles="{" ".join(p["roles"])}" '
+                      f'data-passes="{" ".join(o for o, _ in links[p["slug"]])}"><b>{t(p["badge"])}</b><span>{t(p["short"])}</span></a></li>'
+                      for p in PROJECTS if p['line'] == key)
+        rows += f'<div class="line {key}"><h3>{t(label)}</h3><ul>{men}</ul></div>'
+    panels = ''
+    for p in PROJECTS:
+        told = ''.join(f'<li>{link(text, "#p-" + o)}</li>' for o, text in links[p['slug']])
+        told = f'<ul class="told" aria-label="Connected projects">{told}</ul>' if told else ''
+        url = f'/work/{p["slug"]}.html'
+        panels += (f'<article class="panel {p["line"]}" id="p-{p["slug"]}"><a class="panel-pic" href="{url}" tabindex="-1" aria-hidden="true">{cover(p, alt=False)}</a>'
+                   f'<div class="panel-in"><h3>{t(p["title"])}</h3>{score(p)}<p class="panel-sum">{t(p["summary"])}</p>'
+                   f'<p class="actions"><a class="button" href="{url}">Read the case study</a>{link(*p["links"][0])}</p>{told}</div></article>')
+    chips = '<button type="button" class="chip" aria-pressed="true" data-role="">All projects</button>' + ''.join(
+        f'<button type="button" class="chip" aria-pressed="false" data-role="{s}">{t(r["label"])}</button>' for s, r in SITE['roles'].items())
+    return f'''<div class="chips" role="group" aria-label="Show projects for a role" hidden>{chips}</div>
+    <div class="game">
+      <div class="pitch"><div class="grass" aria-hidden="true"><i class="half"></i><i class="circle"></i><i class="box far"></i><i class="box near"></i></div>
+        <svg class="passes" aria-hidden="true"></svg>{rows}</div>
+      <div class="panels">{panels}</div>
+    </div>
+    <p class="sr" role="status"></p>'''
+
+
+def skills():
+    groups = ''
+    for g in SITE['skills']:
+        items = ''
+        for i in g['items']:
+            hits = used_in([i])
+            items += (f'<li><button type="button" class="seat" aria-pressed="false" data-in="{" ".join(p["slug"] for p in hits)}">{t(i)}</button></li>'
+                      if hits else f'<li><span class="seat">{t(i)}</span></li>')
+        groups += f'<div class="block"><h3>{t(g["group"])}</h3><ul>{items}</ul></div>'
+    tiles = ''.join(f'<li data-slug="{p["slug"]}"><a href="/work/{p["slug"]}.html">{cover(p, alt=False)}<span>{t(p["short"])}</span></a></li>' for p in PROJECTS)
+    return f'<div class="seats">{groups}</div><div class="tiles-in"><p class="tiles-say" role="status">Pick a skill to see where I used it.</p><ul class="tiles">{tiles}</ul></div>'
 
 
 def exit_section():
@@ -136,6 +183,7 @@ def exit_section():
     items = ''.join(f'<li>{link(l, u)}</li>' for l, u in links)
     auth = f'<p class="auth">{t(c["work_authorization"])}</p>' if c.get('work_authorization') else ''
     return f'''<section id="contact" class="exit night" aria-labelledby="contact-h">
+  <div class="backdrop" aria-hidden="true">{photo("tunnel")}</div>
   <div class="wrap exit-in">
     <div>
       <h2 id="contact-h">Contact</h2>
@@ -160,23 +208,13 @@ def used_in(items):
 # ---------- pages ----------
 
 def home():
-    featured = [p for p in PROJECTS if p['featured']]
-    rest = [p for p in PROJECTS if not p['featured']]
     first, last = SITE['name'].split(' ', 1)
-    journey = ''.join(f'<li><p class="when">{t(j["when"])}</p><div><h3>{t(j["what"])}</h3><p>{t(j["text"])}</p></div></li>'
+    journey = ''.join(f'<li><p class="year">{t(j["year"])}</p><div><h3>{t(j["what"])}</h3><p>{t(j["text"])}</p></div></li>'
                       for j in SITE['journey'])
-    skills = ''
-    for g in SITE['skills']:
-        hits = used_in(g['items'])
-        if len(hits) > len(PROJECTS) // 2:  # a line naming most projects says nothing
-            hits = []
-        seen = (f'<p class="seen">Used in {", ".join(link(p["title"], "/work/" + p["slug"] + ".html") for p in hits)}</p>'
-                if hits else '')
-        skills += f'<div class="skill"><h3>{t(g["group"])}</h3><p class="items">{t(", ".join(g["items"]))}</p>{seen}</div>'
     writing = ''.join(f'<li><h3>{link(w["title"], w["url"])}</h3><p class="kind">{t(w["kind"])}, {t(BY_SLUG[w["project"]]["title"])}</p>'
                       f'<p>{t(w["text"])}</p></li>' for w in SITE['writing'])
     body = f'''<section class="entrance night" aria-labelledby="name-h">
-  <div class="entrance-photo" aria-hidden="true">{photo('facade', priority=True)}</div>
+  <div class="entrance-photo" aria-hidden="true">{photo('lights', priority=True)}</div>
   <div class="wrap entrance-in">
     <div class="entrance-main">
       <h1 id="name-h" class="name"><span>{t(first)}</span> <span>{t(last)}</span></h1>
@@ -187,28 +225,25 @@ def home():
       <p class="actions"><a class="button" href="#work">See the work</a><a href="/{SITE["resume"]}">Resume (PDF)</a></p>
     </div>
   </div>
+  <button type="button" class="switch" aria-pressed="true" hidden>Floodlights</button>
 </section>
-<section id="work" class="board night" aria-labelledby="work-h">
+<section id="work" class="work" aria-labelledby="work-h">
   <div class="wrap">
-    <div class="head"><h2 id="work-h">Work</h2><p>Each project with the number that tells its story. Every figure comes from the project's own README, linked on its page.</p></div>
-    <ul class="rows">{"".join(result_row(p) for p in featured)}</ul>
-    <h3 class="squad-h">More projects</h3>
-    {squad(rest, 'h4')}
+    <div class="head"><h2 id="work-h">Work</h2><p>Ten projects, set out by what they do. Pick one to see it, or a role to see the projects that fit. The number on each is its headline result.</p></div>
+    {pitch()}
   </div>
 </section>
-{band('roof', 'band-roof')}
-<div class="concourse">
-<section id="journey" aria-labelledby="journey-h">
-  <div class="wrap split"><h2 id="journey-h">Journey</h2><ol class="journey">{journey}</ol></div>
+<section id="journey" class="climb" aria-labelledby="journey-h">
+  <div class="climb-photo" aria-hidden="true">{photo('steps', sizes='(max-width: 52rem) 100vw, 45vw')}</div>
+  <div class="climb-in"><h2 id="journey-h">Journey</h2><ol class="journey">{journey}</ol></div>
 </section>
-<section id="skills" aria-labelledby="skills-h">
-  <div class="wrap split"><h2 id="skills-h">Skills</h2><div class="skills">{skills}</div></div>
+<section id="skills" class="stand" aria-labelledby="skills-h">
+  <div class="stand-photo" aria-hidden="true">{photo('stand')}</div>
+  <div class="wrap"><h2 id="skills-h">Skills</h2><div class="stand-in">{skills()}</div></div>
 </section>
-<section id="writing" aria-labelledby="writing-h">
-  <div class="wrap split"><h2 id="writing-h">Writing</h2><ul class="writing">{writing}</ul></div>
+<section id="writing" class="press concourse" aria-labelledby="writing-h">
+  <div class="wrap press-in"><div><h2 id="writing-h">Writing</h2><div class="press-photo" aria-hidden="true">{photo('facade', sizes='(max-width: 52rem) 100vw, 40vw')}</div></div><ul class="writing">{writing}</ul></div>
 </section>
-</div>
-{band('tiers', 'band-tiers')}
 {exit_section()}'''
     return page('index.html', SITE['title'], SITE['description'], body)
 
@@ -229,9 +264,7 @@ def case_page(p, i):
     ul = lambda xs: '<ul>' + ''.join(f'<li>{t(x)}</li>' for x in xs) + '</ul>'
     dl = lambda xs: '<dl>' + ''.join(f'<div><dt>{t(x["title"])}</dt><dd>{t(x["text"])}</dd></div>' for x in xs) + '</dl>'
     parts = []
-    if p.get('image'):
-        im = p['image']
-        parts.append(f'<figure class="shot"><img src="/{im["src"]}" width="{im["width"]}" height="{im["height"]}" alt="{a(im["alt"])}" decoding="async"></figure>')
+    parts.append(f'<figure class="shot">{cover(p).replace('loading="lazy" ', '')}</figure>')
     parts.append(f'<div class="brief"><section class="case-sec"><h2>The problem</h2><p>{t(c["problem"])}</p></section>'
                  f'<section class="case-sec"><h2>The goal</h2><p>{t(c["goal"])}</p></section></div>')
     for key, title, fn in (('architecture', 'How it\'s built', ul), ('decisions', 'Decisions', dl),
@@ -247,7 +280,7 @@ def case_page(p, i):
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
     links = ''.join(link(l, u, 'button' if n == 0 else '') for n, (l, u) in enumerate(p['links']))
     stack = ''.join(f'<li>{t(s)}</li>' for s in p['stack'])
-    body = f'''<section class="case-head night" aria-labelledby="case-h">
+    body = f'''<section class="case-head night {p["line"]}" aria-labelledby="case-h">
   <div class="wrap case-head-in">
     <div>
       <p class="crumb"><a href="/#work">Work</a></p>
@@ -255,7 +288,7 @@ def case_page(p, i):
       <p class="lead">{t(p["summary"])}</p>
       <p class="actions">{links}</p>
     </div>
-    <div class="case-facts">{score(p) if p.get("score") else ""}<ul class="stack" aria-label="Built with">{stack}</ul></div>
+    <div class="case-facts">{score(p)}<ul class="stack" aria-label="Built with">{stack}</ul></div>
   </div>
 </section>
 <div class="concourse case-body">
@@ -274,7 +307,8 @@ def role_page(slug, r):
     assert (ROOT / r['pdf']).exists(), r['pdf']
     name = r['label'] if r['label'][:2].isupper() else r['label'].lower()
     others = ''.join(f'<li><a href="/{s}.html">{t(o["label"])}</a></li>' for s, o in SITE['roles'].items() if s != slug)
-    body = f'''<section class="case-head night" aria-labelledby="role-h">
+    body = f'''<section class="case-head night role-head" aria-labelledby="role-h">
+  <div class="backdrop" aria-hidden="true">{photo("facade", priority=True)}</div>
   <div class="wrap">
     <p class="crumb"><a href="/">{t(SITE["name"])}</a></p>
     <h1 id="role-h">{t(r["h1"])}</h1>
@@ -300,7 +334,7 @@ def credits_page():
   <div><dt>Changes</dt><dd>{t(p["changes"])}</dd></div></dl></li>''' for p in SITE['photos'])
     body = f'''<section class="case-head night" aria-labelledby="credits-h">
   <div class="wrap"><h1 id="credits-h">Photo credits and licences</h1>
-  <p class="lead">The stadium photographs come from Wikimedia Commons under Creative Commons licences. Each is cropped and toned for this site; no club marks are shown.</p></div>
+  <p class="lead">The stadium photographs come from Wikimedia Commons under Creative Commons licences. Each is cropped or colour-adjusted for this site, which has no connection to the stadium or its club.</p></div>
 </section>
 <div class="concourse case-body"><div class="wrap">
   <ul class="credits">{rows}</ul>
@@ -323,6 +357,8 @@ def build():
     pages = {'index.html': home(), 'credits.html': credits_page(), '404.html': not_found()}
     for i, p in enumerate(PROJECTS):
         assert set(p['roles']) <= set(SITE['roles']), f'{p["slug"]}: unknown role'
+        assert p['line'] in SITE['lines'], f'{p["slug"]}: unknown line'
+        assert (ROOT / p['image']['src']).exists(), p['image']['src']
         pages[f'work/{p["slug"]}.html'] = case_page(p, i)
     for slug, r in SITE['roles'].items():
         pages[f'{slug}.html'] = role_page(slug, r)

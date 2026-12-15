@@ -1,10 +1,10 @@
 """Turn a source photograph into the site's graded, responsive files.
 
-    python tools/photos.py <source.jpg> <name> [--tone night|concourse] [--crop x0 y0 x1 y1]
+    python tools/photos.py <source.jpg> <name> [--tone colour|night|concourse] [--crop x0 y0 x1 y1]
 
 Writes img/photo/<name>-<width>.avif and .webp at 800, 1400 and 2200 px wide (never upscaled).
---crop takes fractions of the source (0-1). The tone maps the photo to two colours from the
-palette, so every photo on the site sits in the same light. Credit every photo in content/site.json.
+--crop takes fractions of the source (0-1). The colour tone keeps the photo's own
+colours, slightly deepened; the other two map it to two colours from the palette. Credit every photo in content/site.json.
 """
 import argparse
 import pathlib
@@ -19,14 +19,17 @@ TONES = {  # (shadow, highlight, contrast, brightness)
 }
 
 
-def render(src, name, tone='night', crop=None):
+def render(src, name, tone='colour', crop=None):
     im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
     if crop:
         w, h = im.size
         im = im.crop((int(crop[0] * w), int(crop[1] * h), int(crop[2] * w), int(crop[3] * h)))
-    dark, light, contrast, bright = TONES[tone]
-    g = ImageEnhance.Brightness(ImageEnhance.Contrast(ImageOps.grayscale(im)).enhance(contrast)).enhance(bright)
-    im = ImageOps.colorize(g, dark, light)
+    if tone == 'colour':
+        im = ImageEnhance.Color(ImageEnhance.Contrast(im).enhance(1.06)).enhance(0.88)
+    else:
+        dark, light, contrast, bright = TONES[tone]
+        g = ImageEnhance.Brightness(ImageEnhance.Contrast(ImageOps.grayscale(im)).enhance(contrast)).enhance(bright)
+        im = ImageOps.colorize(g, dark, light)
     OUT.mkdir(parents=True, exist_ok=True)
     written = []
     for width in WIDTHS:
@@ -44,7 +47,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('source')
     ap.add_argument('name')
-    ap.add_argument('--tone', default='night', choices=TONES)
+    ap.add_argument('--tone', default='colour', choices=('colour', *TONES))
     ap.add_argument('--crop', nargs=4, type=float)
     a = ap.parse_args()
     for w, h in render(a.source, a.name, a.tone, a.crop):

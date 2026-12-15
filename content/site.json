@@ -26,16 +26,21 @@
     "it-support": {"label": "IT support", "h1": "IT support projects", "pdf": "resumes/Pukar_Puri_Resume_IT_Support.pdf",
                    "lead": "A Windows Server domain built from scripts, with PowerShell helpdesk runbooks that pass 15 of 15 checks.", "first": "ad-lab"}
   },
+  "lines": {
+    "software": "Software",
+    "data": "Data",
+    "testing": "Testing, security and systems"
+  },
   "journey": [
-    {"when": "January 2023 to August 2026", "what": "Chartwells, St. Cloud State dining",
-     "text": "Started as a dining associate and was promoted to student supervisor in 2024. In 2025 I ran three campus outlets at once, scheduling 10 to 15 staff at each."},
-    {"when": "April 2026", "what": "First published project",
-     "text": "A multi-user chat server in Python with encrypted messages and 22 automated tests."},
-    {"when": "December 2026", "what": "B.S. Computer Science, St. Cloud State University",
-     "text": "GPA 3.40, Dean's List three semesters. Data structures, databases, operating systems and distributed systems."},
-    {"when": "December 2026", "what": "A job-search system, built and tested",
-     "text": "An H-1B data pipeline, a dashboard of who sponsors new grads, a job tracker that looks employers up in that data, and a QA suite that tests the tracker from the outside. Then a Redis-compatible server, two analyses and a Java test suite."},
-    {"when": "February 2027", "what": "Available for full-time work",
+    {"year": "2023", "what": "Started computer science at St. Cloud State",
+     "text": "Spring semester. I joined Chartwells, the campus dining team, the same January and worked there alongside classes."},
+    {"year": "2024", "what": "Promoted to student supervisor",
+     "text": "From dining associate to running shifts at Chartwells."},
+    {"year": "2025", "what": "Ran three campus outlets at once",
+     "text": "Scheduled 10 to 15 staff at each."},
+    {"year": "2026", "what": "B.S. Computer Science",
+     "text": "Graduated in December with a 3.40 GPA and three semesters on the Dean's List. Data structures, databases, operating systems and distributed systems."},
+    {"year": "2027", "what": "Available from February",
      "text": "Entry-level software, data, QA or IT support roles, anywhere in the U.S."}
   ],
   "skills": [
@@ -76,20 +81,10 @@
     "work_authorization": null
   },
   "photos": [
-    {"file": "facade", "size": [1400, 647], "shows": "The renovated steel facade of the Santiago Bernabéu stadium, Madrid, 2023",
-     "title": "Estadio Santiago Bernabeu - Reforma 2023 - 001.jpg", "author": "Américo Toledano",
-     "source": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernabeu_-_Reforma_2023_-_001.jpg",
-     "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-     "changes": "Cropped to the facade, converted to a dark two-colour tone. This adaptation is shared under CC BY-SA 4.0."},
-    {"file": "roof", "size": [1400, 316], "shows": "The roof truss and skylights from the upper tier, 2024",
-     "title": "Estadio Santiago Bernabeu (53988637843).jpg", "author": "Daniel from Glasgow, United Kingdom",
-     "source": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernabeu_(53988637843).jpg",
-     "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/",
-     "changes": "Cropped to the roof, converted to a dark two-colour tone."},
-    {"file": "tiers", "size": [1400, 348], "shows": "The seating tiers across the bowl, 2024",
-     "title": "Estadio Santiago Bernabeu (53988637913).jpg", "author": "Daniel from Glasgow, United Kingdom",
-     "source": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernabeu_(53988637913).jpg",
-     "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/",
-     "changes": "Cropped to the tiers, converted to a light two-colour tone."}
+    {"file": "lights", "size": [1400, 1050], "shows": "The floodlit stadium at night, April 2013", "title": "Santiago Bernabéu Stadium, Real Madrid - Borussia Dortmund, 2013 - 15.jpg", "author": "Little Savage", "source": "https://commons.wikimedia.org/wiki/File:Santiago_Bernabéu_Stadium,_Real_Madrid_-_Borussia_Dortmund,_2013_-_15.jpg", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "changes": "Colour adjusted and darkened. This adaptation is shared under the same licence."},
+    {"file": "stand", "size": [1400, 415], "shows": "The upper tiers under the lights, April 2013", "title": "Santiago Bernabéu Stadium, Real Madrid - Borussia Dortmund, 2013 - 16.jpg", "author": "Little Savage", "source": "https://commons.wikimedia.org/wiki/File:Santiago_Bernabéu_Stadium,_Real_Madrid_-_Borussia_Dortmund,_2013_-_16.jpg", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "changes": "Cropped to the upper tiers, colour adjusted. This adaptation is shared under the same licence."},
+    {"file": "steps", "size": [1400, 1049], "shows": "Orange steps between the seats", "title": "Santiago Bernabéu Stadium - panoramio (1).jpg", "author": "Tevfik Teker", "source": "https://commons.wikimedia.org/wiki/File:Santiago_Bernabéu_Stadium_-_panoramio_(1).jpg", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0/", "changes": "Cropped to the steps, colour adjusted."},
+    {"file": "tunnel", "size": [1400, 788], "shows": "Stairs from the tunnel to the pitch, December 2015", "title": "Tunnel onto the Field Dec 24, 2015, 2-47 PM (23651142823).jpg", "author": "F Delventhal", "source": "https://commons.wikimedia.org/wiki/File:Tunnel_onto_the_Field_Dec_24,_2015,_2-47_PM_(23651142823).jpg", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/", "changes": "Colour adjusted and darkened."},
+    {"file": "facade", "size": [1400, 684], "shows": "The renovated steel facade, 2023", "title": "Estadio Santiago Bernabeu - Reforma 2023 - 001.jpg", "author": "Américo Toledano", "source": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernabeu_-_Reforma_2023_-_001.jpg", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "changes": "Cropped to the facade, colour adjusted. This adaptation is shared under the same licence."}
   ]
 }

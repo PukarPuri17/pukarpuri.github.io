@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Who sponsors new grads: case study by Pukar Puri</title>
 <meta name="description" content="A Tableau Public dashboard built on the pipeline&#x27;s output: which employers sponsor entry-level tech roles, where, and what they pay.">
 <meta property="og:type" content="website">
@@ -17,12 +17,13 @@
 <link rel="preload" href="/fonts/BigShouldersDisplay-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/InstrumentSans-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top-in"><a class="mark" href="/">Estadio Pukar Puri</a><nav class="nav" aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#journey">Journey</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#contact">Contact</a></li></ul></nav><details class="menu"><summary>Resumes</summary><ul><li class="menu-sep"><a href="/Pukar_Puri_Resume.pdf">General resume (PDF)</a></li><li><a href="/software.html">Software engineer</a></li><li><a href="/data-analyst.html">Data analyst</a></li><li><a href="/data-engineer.html">Data engineer</a></li><li><a href="/qa.html">QA engineer</a></li><li><a href="/it-support.html">IT support</a></li></ul></details></div></header>
 <main id="main">
-<section class="case-head night" aria-labelledby="case-h">
+<section class="case-head night data" aria-labelledby="case-h">
   <div class="wrap case-head-in">
     <div>
       <p class="crumb"><a href="/#work">Work</a></p>
@@ -40,6 +41,7 @@
   </div>
 </div>
 <section id="contact" class="exit night" aria-labelledby="contact-h">
+  <div class="backdrop" aria-hidden="true"><picture><source type="image/avif" srcset="/img/photo/tunnel-800.avif 800w, /img/photo/tunnel-1400.avif 1400w, /img/photo/tunnel-2200.avif 2200w" sizes="100vw"><img src="/img/photo/tunnel-1400.webp" srcset="/img/photo/tunnel-800.webp 800w, /img/photo/tunnel-1400.webp 1400w, /img/photo/tunnel-2200.webp 2200w" sizes="100vw" width="1400" height="788" alt="" loading="lazy" decoding="async"></picture></div>
   <div class="wrap exit-in">
     <div>
       <h2 id="contact-h">Contact</h2>
@@ -53,6 +55,6 @@
   </div>
 </section>
 </main>
-<footer class="foot"><div class="wrap foot-in"><p>&copy; 2026 Pukar Puri</p><p>Stadium photographs by Américo Toledano (CC BY-SA 4.0) and Daniel from Glasgow (CC BY 2.0), adapted. <a href="/credits.html">Photo credits and licences</a></p></div></footer>
+<footer class="foot"><div class="wrap foot-in"><p>&copy; 2026 Pukar Puri</p><p>Stadium photographs by Américo Toledano (CC BY-SA 4.0), F Delventhal (CC BY 2.0), Little Savage (CC BY-SA 3.0), Tevfik Teker (CC BY 3.0), adapted. <a href="/credits.html">Photo credits and licences</a></p></div></footer>
 </body>
 </html>
