@@ -27,7 +27,7 @@ ROLES = {
                    'A Windows Server domain built from scratch, with scripted helpdesk runbooks that pass 15 of 15 checks.',
                    'resumes/Pukar_Puri_Resume_IT_Support.pdf'),
 }
-ORDER = ['retail', 'job-tracker', 'qa-suite', 'pipeline', 'dashboard', 'ad-lab', 'securechat']
+ORDER = ['retail', 'ab-test', 'job-tracker', 'qa-suite', 'pipeline', 'dashboard', 'ad-lab', 'securechat']
 # the card each role page opens with (its strongest project); the rest follow ORDER
 LEAD = {'software': 'job-tracker', 'data-engineer': 'pipeline', 'qa': 'qa-suite', 'it-support': 'ad-lab'}
 
