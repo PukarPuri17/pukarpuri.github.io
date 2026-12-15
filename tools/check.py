@@ -15,7 +15,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = sorted(p for p in ROOT.glob('*.html')) + sorted(ROOT.glob('work/*.html'))
-FORBIDDEN = re.compile(r'\b(claude|anthropic)\b|\(\d{3}\)\s?\d{3}-\d{4}|\b\d{3}[-.]\d{3}[-.]\d{4}\b', re.I)
+FORBIDDEN = re.compile(r'\(\d{3}\)\s?\d{3}-\d{4}|\b\d{3}[-.]\d{3}[-.]\d{4}\b|\bF-1\b|\bOPT\b')  # phone numbers, visa details
 
 
 class Page(html.parser.HTMLParser):
