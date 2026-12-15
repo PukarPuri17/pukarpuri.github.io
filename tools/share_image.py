@@ -13,6 +13,7 @@ with sync_playwright() as p:
     page.goto('http://127.0.0.1:8765/', wait_until='networkidle')
     page.evaluate("""document.querySelector('.nav').style.display = 'none';
         document.querySelector('.menu').style.display = 'none';
+        document.querySelector('.switch').style.display = 'none';
         document.querySelector('.entrance .actions').style.display = 'none';""")
     page.screenshot(path=pathlib.Path(__file__).resolve().parent.parent / 'share.jpg', type='jpeg', quality=86)
     browser.close()
