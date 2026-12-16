@@ -314,34 +314,83 @@
   },
   {
     "slug": "ad-lab",
-    "title": "Active Directory lab",
-    "summary": "A small company network in VirtualBox, scripted in PowerShell: a Windows Server domain, Group Policy, an Ubuntu client joined to it, and helpdesk runbooks.",
-    "stack": ["Windows Server", "Active Directory", "PowerShell", "Group Policy", "Ubuntu", "VirtualBox"],
+    "title": "Active Directory lab and help desk",
+    "summary": "A small company network in VirtualBox, scripted in PowerShell: a Windows Server domain, an Ubuntu client joined to it, and a help desk where approved tickets make the change in Active Directory by themselves.",
+    "stack": ["Windows Server", "Active Directory", "PowerShell", "Group Policy", "osTicket", "Docker", "Ubuntu", "VirtualBox"],
     "roles": ["it-support"],
     "order": 90,
-    "short": "AD lab", "badge": "15/15", "line": "testing", "passes": [],
-    "score": {"to": "15 / 15", "label": "helpdesk runbook checks pass on the live domain"},
+    "short": "AD lab", "badge": "23/23", "line": "testing", "passes": [],
+    "score": {"to": "23 / 23", "label": "help desk checks pass, from web request to Active Directory"},
     "links": [["Code and runbooks", "https://github.com/PukarPuri17/ad-home-lab"]],
-    "image": {"src": "img/ad-lab-runbook.webp", "width": 1286, "height": 968, "alt": "Windows Server Manager with a PowerShell window listing PASS for every helpdesk runbook check."},
+    "image": {"src": "img/ad-lab-ticket.webp", "width": 957, "height": 846, "alt": "A resolved password reset ticket in osTicket: the technician approves it, and the worker resets the password and writes the result on the ticket."},
     "case": {
       "problem": "Helpdesk work is mostly accounts, groups, permissions and policy on a Windows domain. I wanted to do it on a real one, and be able to rebuild it from scratch.",
-      "goal": "A domain built entirely from scripts, with the everyday tickets (password resets, lockouts, offboarding) written as runbooks and tested end to end.",
+      "goal": "A domain built entirely from scripts, the everyday tickets (password resets, lockouts, offboarding) written as runbooks, and a help desk that runs them once a technician approves.",
       "architecture": [
         "DC01: Windows Server 2022 as domain controller and DNS for the domain, on a VirtualBox NAT network.",
         "20 fictional users in five departments, built from a CSV: OUs, security groups, password and lockout policy.",
         "Department and public file shares with NTFS permissions and access-based enumeration; Group Policy for drive maps, screen lock and a logon banner.",
-        "An Ubuntu desktop joined to the domain with realmd and SSSD: only staff may sign in, IT gets sudo."
+        "An Ubuntu desktop joined to the domain with realmd and SSSD: only staff may sign in, IT gets sudo.",
+        "The help desk: osTicket and MariaDB in Docker on the Ubuntu machine, over HTTPS. Every minute the domain controller collects approved tickets, runs the matching runbook, writes the result on the ticket and resolves it."
       ],
       "decisions": [
         {"title": "Least privilege for the helpdesk", "text": "The helpdesk group can reset passwords and unlock accounts inside Staff only, through delegated permissions. It isn't a Domain Admins member."},
+        {"title": "The domain controller asks for work", "text": "Nothing on the web server can push a command into it. The worker runs as a managed service account with no stored password and rights on four departments only, so IT and administrator accounts are refused."},
+        {"title": "Approval covers only what was approved", "text": "A ticket edited after approval goes back to a person. Temporary passwords never appear in a ticket or a log."},
         {"title": "No secrets in the repository", "text": "Starting passwords are random, must be changed at first sign-in, and are saved only on the domain controller."}
       ],
       "testing": [
-        "A test runs a user from hiring to offboarding on the live domain: all 15 checks pass.",
+        "The help desk test sends real web requests and checks both the ticket and Active Directory: all 23 checks pass, including refusing administrator accounts and a command typed as a username.",
+        "The runbook test takes a user from hiring to offboarding on the live domain: all 14 checks pass.",
         "A read-only health check covers the domain, global catalog, core services, the DC's DNS records and forwarding."
+      ],
+      "challenges": [
+        {"title": "The server that kept freezing", "text": "VirtualBox's own statistics showed Windows answering an old clock chip about 1,900 times a second and doing nothing else. Switching the machine to a newer timer took startup from over 15 minutes to about two."},
+        {"title": "Ubuntu could not find the domain", "text": "Ubuntu sends names ending in .local to multicast DNS and stops there. The join script changes the lookup order and points DNS at the domain controller."}
       ]
     },
     "sources": [["README", "https://github.com/PukarPuri17/ad-home-lab#readme"]]
+  },
+  {
+    "slug": "backup",
+    "title": "Backup and recovery lab",
+    "summary": "A small office with a file share and a database, its encrypted backups, and one command that breaks things on purpose, then recovers, checks and times each one.",
+    "stack": ["Docker", "Bash", "restic", "PostgreSQL", "Samba", "GitHub Actions"],
+    "roles": ["it-support"],
+    "order": 95,
+    "short": "Backup lab", "badge": "92 s", "line": "testing", "passes": [],
+    "score": {"to": "92 s", "label": "to rebuild everything from the offsite copy"},
+    "links": [["Code and results", "https://github.com/PukarPuri17/backup-recovery-lab"], ["Recovery runbook", "https://github.com/PukarPuri17/backup-recovery-lab/blob/main/docs/runbook.md"]],
+    "image": {"src": "img/backup.webp", "width": 1600, "height": 1000, "alt": "Recovery times: deleted folder 8.3 seconds, ransomware 13.0, database table dropped 3.8, everything lost except the offsite copy 91.8."},
+    "case": {
+      "problem": "A backup nobody has restored is only a hope. I wanted to know whether mine would work, and how long recovery would take.",
+      "goal": "One command that deletes a folder, encrypts the share like ransomware, drops a database table and destroys everything except the offsite copy, then restores each one and checks every byte.",
+      "architecture": [
+        "A small office in Docker: a Samba file share and a PostgreSQL database.",
+        "Every hour the files and a checked database dump are encrypted with restic and sent to the vault.",
+        "Every night the vault is read back in full, copied offsite, and that copy is checked too. Old backups are then removed on a schedule.",
+        "Restore one file, the whole share or the database, from the newest backup or from before a given time."
+      ],
+      "decisions": [
+        {"title": "The vault refuses deletions", "text": "It accepts new backups but will not delete or change old ones, so a hacked office computer cannot destroy them. The office has no network route to the offsite copy."},
+        {"title": "A written runbook", "text": "Steps for each case, starting with the one that is easy to get wrong: after ransomware, the newest backup may hold the encrypted files."}
+      ],
+      "testing": [
+        "All 19 checks pass, including that a damaged backup file is found and that a missed backup is reported.",
+        "GitHub Actions runs the whole drill on every change and once a week."
+      ],
+      "results": [
+        {"caption": "404 files (146.5 MB) and 50,000 database rows, on a virtual machine with 1 CPU and 1.5 GB of memory", "head": ["What happened", "Time to recover"],
+         "rows": [["Deleted folder", "8.3 s"], ["Ransomware on the file share", "13.0 s"], ["Database table dropped", "3.8 s"], ["Everything lost except the offsite copy", "91.8 s"]]}
+      ],
+      "limits": [
+        "The deleted folder came back complete. In the other cases, changes made after the last backup (or the last offsite copy) were lost.",
+        "The times cover the recovery commands, not the time a person needs to notice and decide.",
+        "All three copies sit on one physical disk, because this is a lab.",
+        "The status check reports a problem but does not send an alert."
+      ]
+    },
+    "sources": [["README", "https://github.com/PukarPuri17/backup-recovery-lab#readme"], ["Drill results", "https://github.com/PukarPuri17/backup-recovery-lab/blob/main/docs/drill-results.md"]]
   },
   {
     "slug": "securechat",

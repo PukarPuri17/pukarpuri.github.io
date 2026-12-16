@@ -324,8 +324,8 @@ def case_page(p, i):
 
 
 def role_page(slug, r):
-    ps = sorted((p for p in PROJECTS if slug in p['roles']), key=lambda p: (p['slug'] != r['first'], p['order']))
-    assert ps and ps[0]['slug'] == r['first'], f'{slug}: first project {r["first"]} not in role'
+    ps = sorted((p for p in PROJECTS if slug in p['roles']), key=lambda p: ((r['first'] + [p['slug']]).index(p['slug']), p['order']))
+    assert [p['slug'] for p in ps[:len(r['first'])]] == r['first'], f'{slug}: first projects {r["first"]} not in role'
     assert (ROOT / r['pdf']).exists(), r['pdf']
     name = r['label'] if r['label'][:2].isupper() else r['label'].lower()
     others = ''.join(f'<li><a href="/{s}.html">{t(o["label"])}</a></li>' for s, o in SITE['roles'].items() if s != slug)

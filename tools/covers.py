@@ -3,7 +3,8 @@
     python tools/covers.py      needs Playwright; writes img/<slug>.webp at 1600x1000
 
 Sources: redis-clone-java README (benchmark), h1b-sponsor-pipeline README (architecture),
-job-tracker-qa and qa-automation-java BUGS.md, securechatsystem README.
+job-tracker-qa and qa-automation-java BUGS.md, securechatsystem README,
+backup-recovery-lab README (results).
 """
 import io
 import pathlib
@@ -25,6 +26,10 @@ FLOW = [('Excel', 'Labor Department workbook, 119,207 filings'), ('Parquet', 'ty
         ('DuckDB', 'new and changed files only'), ('dbt', 'models and data tests'), ('103,500', 'certified H-1B cases')]
 
 
+DRILL = [('8.3 s', 'Deleted folder'), ('13.0 s', 'Ransomware on the file share'), ('3.8 s', 'Database table dropped'),
+         ('91.8 s', 'Everything lost except the offsite copy')]
+
+
 def bars():
     rows = ''.join(f'<p>{c}</p><div><i class="r" style="width:{r / 800}%">{r:,}</i><i class="m" style="width:{m / 800}%">{m:,}</i></div>'
                    for c, r, m in BENCH)
@@ -35,8 +40,8 @@ def tickets(title, items, small=''):
     return f'<h1>{title}</h1><ul class="{small}">' + ''.join(f'<li><b class="{s}">{s}</b>{x}</li>' for s, x in items) + '</ul>'
 
 
-def flow():
-    return '<h1>Raw filings to ranked sponsors</h1><ol>' + ''.join(f'<li><b>{n}</b><span>{x}</span></li>' for n, x in FLOW) + '</ol>'
+def steps(title, items):
+    return f'<h1>{title}</h1><ol>' + ''.join(f'<li><b>{n}</b><span>{x}</span></li>' for n, x in items) + '</ol>'
 
 
 def chat():
@@ -45,9 +50,10 @@ def chat():
             '<p>Server<em>checks the sign-in</em></p></div>')
 
 
-COVERS = {'redis': ('#14321f', bars()), 'pipeline': ('#17326f', flow()),
+COVERS = {'redis': ('#14321f', bars()), 'pipeline': ('#17326f', steps('Raw filings to ranked sponsors', FLOW)),
           'qa-suite': ('#8f3520', tickets('Three bugs in my own app', BUGS)),
           'qa-java': ('#8f3520', tickets('Seven defects in apps I didn\'t write', DEFECTS, 'small')),
+          'backup': ('#8f3520', steps('Broken on purpose, then recovered', DRILL)),
           'securechat': ('#2b2440', chat())}
 CSS = '''@font-face{font-family:D;src:url(/fonts/BigShouldersDisplay-normal.woff2);font-weight:500 900}
 @font-face{font-family:T;src:url(/fonts/InstrumentSans-normal.woff2);font-weight:400 700}

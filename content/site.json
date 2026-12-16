@@ -16,15 +16,15 @@
   "resume": "Pukar_Puri_Resume.pdf",
   "roles": {
     "software": {"label": "Software engineer", "h1": "Software engineering projects", "pdf": "resumes/Pukar_Puri_Resume_Software_Engineer.pdf",
-                 "lead": "Full-stack Java and React, a Redis-compatible server, and the tests behind them, each measured.", "first": "job-tracker"},
+                 "lead": "Full-stack Java and React, a Redis-compatible server, and the tests behind them, each measured.", "first": ["job-tracker"]},
     "data-analyst": {"label": "Data analyst", "h1": "Data analysis projects", "pdf": "resumes/Pukar_Puri_Resume_Data_Analyst.pdf",
-                     "lead": "SQL, Power BI, Excel and Tableau on real data, written up as findings a manager can act on.", "first": "retail"},
+                     "lead": "SQL, Power BI, Excel and Tableau on real data, written up as findings a manager can act on.", "first": ["retail"]},
     "data-engineer": {"label": "Data engineer", "h1": "Data engineering projects", "pdf": "resumes/Pukar_Puri_Resume_Data_Engineer.pdf",
-                      "lead": "Tested pipelines from raw files to a warehouse: 119,207 Department of Labor filings through dbt models, orchestrated by Dagster.", "first": "pipeline"},
+                      "lead": "Tested pipelines from raw files to a warehouse: 119,207 Department of Labor filings through dbt models, orchestrated by Dagster.", "first": ["pipeline"]},
     "qa": {"label": "QA engineer", "h1": "QA and test automation projects", "pdf": "resumes/Pukar_Puri_Resume_QA_Test_Automation.pdf",
-           "lead": "Black-box test automation in Python and Java: 96 tests across two suites that found 10 real defects.", "first": "qa-suite"},
+           "lead": "Black-box test automation in Python and Java: 96 tests across two suites that found 10 real defects.", "first": ["qa-suite"]},
     "it-support": {"label": "IT support", "h1": "IT support projects", "pdf": "resumes/Pukar_Puri_Resume_IT_Support.pdf",
-                   "lead": "A Windows Server domain built from scripts, with PowerShell helpdesk runbooks that pass 15 of 15 checks.", "first": "ad-lab"}
+                   "lead": "A Windows Server domain with a help desk that fixes accounts once a ticket is approved, and backups proven by timed recovery drills.", "first": ["ad-lab", "backup"]}
   },
   "lines": {
     "software": "Software",
@@ -59,7 +59,7 @@
     {"group": "Data", "items": ["PostgreSQL", "DuckDB", "dbt", "Dagster", "Parquet", "Tableau", "Power BI", "Excel"]},
     {"group": "Testing", "items": ["JUnit 5", "pytest", "Playwright", "Selenium", "REST Assured", "TestNG", "Locust", "k6", "Vitest"]},
     {"group": "Delivery", "items": ["Docker", "GitHub Actions", "Prometheus", "Render"]},
-    {"group": "Systems and IT", "items": ["Windows Server", "Active Directory", "Group Policy", "DNS", "Ubuntu", "VirtualBox"]}
+    {"group": "Systems and IT", "items": ["Windows Server", "Active Directory", "Group Policy", "DNS", "Ubuntu", "VirtualBox", "osTicket", "restic"]}
   ],
   "writing": [
     {"title": "Finding and fixing a slow list", "kind": "Design notes", "project": "job-tracker",

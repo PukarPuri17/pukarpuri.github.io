@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Backup and recovery lab: case study by Pukar Puri</title>
+<meta name="description" content="A small office with a file share and a database, its encrypted backups, and one command that breaks things on purpose, then recovers, checks and times each one.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Backup and recovery lab: case study by Pukar Puri">
+<meta property="og:description" content="A small office with a file share and a database, its encrypted backups, and one command that breaks things on purpose, then recovers, checks and times each one.">
+<meta property="og:image" content="https://pukarpuri17.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pukarpuri17.github.io/work/backup.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#15181a">
+<link rel="preload" href="/fonts/BigShouldersDisplay-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/InstrumentSans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in"><a class="mark" href="/">Estadio Pukar Puri</a><nav class="nav" aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#journey">Journey</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#contact">Contact</a></li></ul></nav><details class="menu"><summary>Resumes</summary><ul><li class="menu-sep"><a href="/Pukar_Puri_Resume.pdf">General resume (PDF)</a></li><li><a href="/software.html">Software engineer</a></li><li><a href="/data-analyst.html">Data analyst</a></li><li><a href="/data-engineer.html">Data engineer</a></li><li><a href="/qa.html">QA engineer</a></li><li><a href="/it-support.html">IT support</a></li></ul></details></div></header>
+<main id="main">
+<section class="case-head night testing" aria-labelledby="case-h">
+  <div class="wrap case-head-in">
+    <div>
+      <p class="crumb"><a href="/#work">Work</a></p>
+      <h1 id="case-h">Backup and recovery lab</h1>
+      <p class="lead">A small office with a file share and a database, its encrypted backups, and one command that breaks things on purpose, then recovers, checks and times each one.</p>
+      <p class="actions"><a class="button" href="https://github.com/PukarPuri17/backup-recovery-lab">Code and results</a><a href="https://github.com/PukarPuri17/backup-recovery-lab/blob/main/docs/runbook.md">Recovery runbook</a></p>
+    </div>
+    <div class="case-facts"><p class="score"><b>92 s</b> <span class="score-label">to rebuild everything from the offsite copy</span></p><ul class="stack" aria-label="Built with"><li>Docker</li><li>Bash</li><li>restic</li><li>PostgreSQL</li><li>Samba</li><li>GitHub Actions</li></ul></div>
+  </div>
+</section>
+<div class="concourse case-body">
+  <div class="wrap">
+    <figure class="shot"><img src="/img/backup.webp" width="1600" height="1000" alt="Recovery times: deleted folder 8.3 seconds, ransomware 13.0, database table dropped 3.8, everything lost except the offsite copy 91.8." decoding="async"></figure><div class="brief"><section class="case-sec"><h2>The problem</h2><p>A backup nobody has restored is only a hope. I wanted to know whether mine would work, and how long recovery would take.</p></section><section class="case-sec"><h2>The goal</h2><p>One command that deletes a folder, encrypts the share like ransomware, drops a database table and destroys everything except the offsite copy, then restores each one and checks every byte.</p></section></div><section class="case-sec"><h2>How it's built</h2><div><ul><li>A small office in Docker: a Samba file share and a PostgreSQL database.</li><li>Every hour the files and a checked database dump are encrypted with restic and sent to the vault.</li><li>Every night the vault is read back in full, copied offsite, and that copy is checked too. Old backups are then removed on a schedule.</li><li>Restore one file, the whole share or the database, from the newest backup or from before a given time.</li></ul></div></section><section class="case-sec"><h2>Decisions</h2><div><dl><div><dt>The vault refuses deletions</dt><dd>It accepts new backups but will not delete or change old ones, so a hacked office computer cannot destroy them. The office has no network route to the offsite copy.</dd></div><div><dt>A written runbook</dt><dd>Steps for each case, starting with the one that is easy to get wrong: after ransomware, the newest backup may hold the encrypted files.</dd></div></dl></div></section><section class="case-sec"><h2>Testing</h2><div><ul><li>All 19 checks pass, including that a damaged backup file is found and that a missed backup is reported.</li><li>GitHub Actions runs the whole drill on every change and once a week.</li></ul></div></section><section class="case-sec"><h2>Results</h2><div><div class="table"><table><caption>404 files (146.5 MB) and 50,000 database rows, on a virtual machine with 1 CPU and 1.5 GB of memory</caption><thead><tr><th scope="col">What happened</th><th scope="col" class=num>Time to recover</th></tr></thead><tbody><tr><th scope="row">Deleted folder</th><td class="num">8.3 s</td></tr><tr><th scope="row">Ransomware on the file share</th><td class="num">13.0 s</td></tr><tr><th scope="row">Database table dropped</th><td class="num">3.8 s</td></tr><tr><th scope="row">Everything lost except the offsite copy</th><td class="num">91.8 s</td></tr></tbody></table></div></div></section><section class="case-sec"><h2>Limits</h2><div><ul><li>The deleted folder came back complete. In the other cases, changes made after the last backup (or the last offsite copy) were lost.</li><li>The times cover the recovery commands, not the time a person needs to notice and decide.</li><li>All three copies sit on one physical disk, because this is a lab.</li><li>The status check reports a problem but does not send an alert.</li></ul></div></section><p class="sources">Every number on this page comes from the project's own documents: <a href="https://github.com/PukarPuri17/backup-recovery-lab#readme">README</a>, <a href="https://github.com/PukarPuri17/backup-recovery-lab/blob/main/docs/drill-results.md">Drill results</a>.</p>
+    <p class="next">Next project: <a href="/work/securechat.html">Encrypted chat server</a></p>
+  </div>
+</div>
+<section id="contact" class="exit night" aria-labelledby="contact-h">
+  <div class="backdrop" aria-hidden="true"><picture><source type="image/avif" srcset="/img/photo/tunnel-800.avif 800w, /img/photo/tunnel-1400.avif 1400w, /img/photo/tunnel-2200.avif 2200w" sizes="100vw"><img src="/img/photo/tunnel-1400.webp" srcset="/img/photo/tunnel-800.webp 800w, /img/photo/tunnel-1400.webp 1400w, /img/photo/tunnel-2200.webp 2200w" sizes="100vw" width="1400" height="788" alt="" loading="lazy" decoding="async"></picture></div>
+  <div class="wrap exit-in">
+    <div>
+      <h2 id="contact-h">Contact</h2>
+      <p class="exit-note">Open to entry-level roles from February 2027. Email is the fastest way to reach me.</p>
+      <a class="email" href="mailto:pukarpuri@gmail.com">pukarpuri@gmail.com</a>
+    </div>
+    <div class="exit-side">
+      <ul class="exit-links"><li><a href="/Pukar_Puri_Resume.pdf">Resume (PDF)</a></li><li><a href="https://github.com/PukarPuri17">GitHub</a></li><li><a href="https://www.linkedin.com/in/pukar-puri-pp2003">LinkedIn</a></li><li><a href="https://public.tableau.com/app/profile/pukar.puri">Tableau Public</a></li></ul>
+      <p class="based">Based in St. Cloud, Minnesota.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap foot-in"><p>&copy; 2026 Pukar Puri</p><p>Photographs by Américo Toledano (CC BY-SA 4.0), Caio Cezar (Pexels License), F Delventhal (CC BY 2.0), Fernando García (CC BY 2.0), Little Savage (CC BY-SA 3.0), adapted. <a href="/credits.html">Photo credits and licences</a></p></div></footer>
+</body>
+</html>
