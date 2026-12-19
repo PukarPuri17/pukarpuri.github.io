@@ -226,8 +226,13 @@ def used_in(items):
 
 # ---------- pages ----------
 
+NUMBER_WORDS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()
+
+
 def home():
     first, last = SITE['name'].split(' ', 1)
+    n = len(PROJECTS)
+    count = (NUMBER_WORDS[n] if n < len(NUMBER_WORDS) else str(n)).capitalize()
     journey = ''.join(f'<li><p class="year">{t(j["year"])}</p><div><h3>{t(j["what"])}</h3><p>{t(j["text"])}</p></div></li>'
                       for j in SITE['journey'])
     writing = ''.join(f'<li><h3>{link(w["title"], w["url"])}</h3><p class="kind">{t(w["kind"])}, {t(BY_SLUG[w["project"]]["title"])}</p>'
@@ -248,7 +253,7 @@ def home():
 </section>
 <section id="work" class="work" aria-labelledby="work-h">
   <div class="wrap">
-    <div class="head"><h2 id="work-h">Work</h2><p>Ten projects, set out by what they do. Pick one to see it, or a role to see the projects that fit. The number on each is its headline result.</p></div>
+    <div class="head"><h2 id="work-h">Work</h2><p>{count} projects, set out by what they do. Pick one to see it, or a role to see the projects that fit. The number on each is its headline result.</p></div>
     {pitch()}
   </div>
 </section>
