@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Mini St. Cloud State: case study by Pukar Puri</title>
+<meta name="description" content="My university campus in 3D, in the browser. Fly over it, walk around with a husky, or switch to winter. A side project I made by directing an AI model, which wrote the code.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mini St. Cloud State: case study by Pukar Puri">
+<meta property="og:description" content="My university campus in 3D, in the browser. Fly over it, walk around with a husky, or switch to winter. A side project I made by directing an AI model, which wrote the code.">
+<meta property="og:image" content="https://pukarpuri17.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pukarpuri17.github.io/work/mini-scsu.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#15181a">
+<link rel="preload" href="/fonts/BigShouldersDisplay-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/InstrumentSans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in"><a class="mark" href="/">Estadio Pukar Puri</a><nav class="nav" aria-label="Main"><ul><li><a href="/#work">Work</a></li><li><a href="/#journey">Journey</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#writing">Writing</a></li><li><a href="/#contact">Contact</a></li></ul></nav><details class="menu"><summary>Resumes</summary><ul><li class="menu-sep"><a href="/Pukar_Puri_Resume.pdf">General resume (PDF)</a></li><li><a href="/software.html">Software engineer</a></li><li><a href="/data-analyst.html">Data analyst</a></li><li><a href="/data-engineer.html">Data engineer</a></li><li><a href="/qa.html">QA engineer</a></li><li><a href="/it-support.html">IT support</a></li></ul></details></div></header>
+<main id="main">
+<section class="case-head night software" aria-labelledby="case-h">
+  <div class="wrap case-head-in">
+    <div>
+      <p class="crumb"><a href="/#work">Work</a></p>
+      <h1 id="case-h">Mini St. Cloud State</h1>
+      <p class="lead">My university campus in 3D, in the browser. Fly over it, walk around with a husky, or switch to winter. A side project I made by directing an AI model, which wrote the code.</p>
+      <p class="actions"><a class="button" href="https://pukarpuri17.github.io/mini-scsu/">Explore the campus</a><a href="https://github.com/PukarPuri17/mini-scsu">Code</a></p>
+    </div>
+    <div class="case-facts"><p class="score"><s><span class="sr">from </span>3.6</s> <span class="sr">to </span><b>44</b> <span class="score-label">frames per second on my laptop, as the page opens, before and after</span></p><ul class="stack" aria-label="Built with"><li>JavaScript</li><li>three.js</li><li>WebGL</li><li>OpenStreetMap</li><li>GitHub Pages</li></ul></div>
+  </div>
+</section>
+<div class="concourse case-body">
+  <div class="wrap">
+    <figure class="shot"><img src="/img/mini-scsu.webp" width="1600" height="1000" alt="The 3D campus in summer, seen from the south: brick halls, the planetarium dome, the 14-story Sherburne Hall and the Mississippi River curving along the right." decoding="async"></figure><div class="brief"><section class="case-sec"><h2>The problem</h2><p>I had just graduated and wanted to try a new AI model on something I could judge for myself. I know this campus well, so I would notice every mistake.</p></section><section class="case-sec"><h2>The goal</h2><p>A campus that people from St. Cloud State would recognize, that opens from a link with nothing to install, and that runs on an ordinary laptop.</p></section></div><section class="case-sec"><h2>How it's built</h2><div><ul><li>One page of JavaScript with three.js, served by GitHub Pages. No build step.</li><li>Building outlines, streets, parking lots, paths and the shoreline traced from OpenStreetMap.</li><li>About 1,000 trees placed from USGS aerial imagery.</li><li>Building looks modeled from university photos.</li></ul></div></section><section class="case-sec"><h2>Decisions</h2><div><dl><div><dt>Real map data, not a guess</dt><dd>The first layout lined the buildings up in neat rows. I knew that was wrong and asked for it to be rebuilt from a real map.</dd></div><div><dt>4K is a choice</dt><dd>It stays off on integrated graphics, where it was too slow to use, and one button turns it on.</dd></div><div><dt>Say what is guessed</dt><dd>The README lists what is traced from data and what is an estimate, and links to a form for corrections.</dd></div></dl></div></section><section class="case-sec"><h2>Challenges</h2><div><dl><div><dt>It crawled on my own laptop</dt><dd>The first public version opened at 3.6 frames per second. It drew about 3.7 million triangles a frame and redrew every shadow every other frame. Simpler cars, trees, ground and windows, and shadows that redraw only when the view changes, brought it to 44.</dd></div></dl></div></section><section class="case-sec"><h2>Results</h2><div><div class="table"><table><caption>Frames per second on Intel Iris Xe graphics, 860 x 927 window</caption><thead><tr><th scope="col">Setting</th><th scope="col" class=num>Before</th><th scope="col" class=num>After</th></tr></thead><tbody><tr><th scope="row">As the page opens</th><td class="num">3.6</td><td class="num after">44</td></tr><tr><th scope="row">With 4K off</th><td class="num">21.9</td><td class="num after">44</td></tr></tbody></table></div></div></section><section class="case-sec"><h2>Limits</h2><div><ul><li>Many doors, the backs of buildings and most heights are estimates, and some reference photos are from 2006 or older.</li><li>Measured on one laptop in one browser.</li><li>An unofficial fan project, not affiliated with the university.</li></ul></div></section><p class="sources">Every number on this page comes from the project's own documents: <a href="https://github.com/PukarPuri17/mini-scsu#readme">README</a>.</p>
+    <p class="next">Next project: <a href="/work/job-tracker.html">Job application tracker</a></p>
+  </div>
+</div>
+<section id="contact" class="exit night" aria-labelledby="contact-h">
+  <div class="backdrop" aria-hidden="true"><picture><source type="image/avif" srcset="/img/photo/tunnel-800.avif 800w, /img/photo/tunnel-1400.avif 1400w, /img/photo/tunnel-2200.avif 2200w" sizes="100vw"><img src="/img/photo/tunnel-1400.webp" srcset="/img/photo/tunnel-800.webp 800w, /img/photo/tunnel-1400.webp 1400w, /img/photo/tunnel-2200.webp 2200w" sizes="100vw" width="1400" height="788" alt="" loading="lazy" decoding="async"></picture></div>
+  <div class="wrap exit-in">
+    <div>
+      <h2 id="contact-h">Contact</h2>
+      <p class="exit-note">Open to entry-level roles from February 2027. Email is the fastest way to reach me.</p>
+      <a class="email" href="mailto:pukarpuri@gmail.com">pukarpuri@gmail.com</a>
+    </div>
+    <div class="exit-side">
+      <ul class="exit-links"><li><a href="/Pukar_Puri_Resume.pdf">Resume (PDF)</a></li><li><a href="https://github.com/PukarPuri17">GitHub</a></li><li><a href="https://www.linkedin.com/in/pukar-puri-pp2003">LinkedIn</a></li><li><a href="https://public.tableau.com/app/profile/pukar.puri">Tableau Public</a></li></ul>
+      <p class="based">Based in St. Cloud, Minnesota.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap foot-in"><p>&copy; 2026 Pukar Puri</p><p>Photographs by Américo Toledano (CC BY-SA 4.0), Caio Cezar (Pexels License), F Delventhal (CC BY 2.0), Fernando García (CC BY 2.0), Little Savage (CC BY-SA 3.0), adapted. <a href="/credits.html">Photo credits and licences</a></p></div></footer>
+</body>
+</html>

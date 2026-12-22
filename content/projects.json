@@ -419,5 +419,109 @@
       ]
     },
     "sources": [["README", "https://github.com/PukarPuri17/securechatsystem#readme"], ["Server code", "https://github.com/PukarPuri17/securechatsystem/blob/main/server.py"]]
+  },
+  {
+    "slug": "mini-scsu",
+    "title": "Mini St. Cloud State",
+    "summary": "My university campus in 3D, in the browser. Fly over it, walk around with a husky, or switch to winter. A side project I made by directing an AI model, which wrote the code.",
+    "stack": [
+      "JavaScript",
+      "three.js",
+      "WebGL",
+      "OpenStreetMap",
+      "GitHub Pages"
+    ],
+    "roles": [
+      "software"
+    ],
+    "order": 110,
+    "short": "Mini SCSU",
+    "badge": "44",
+    "line": "software",
+    "passes": [],
+    "score": {
+      "from": "3.6",
+      "to": "44",
+      "label": "frames per second on my laptop, as the page opens, before and after"
+    },
+    "links": [
+      [
+        "Explore the campus",
+        "https://pukarpuri17.github.io/mini-scsu/"
+      ],
+      [
+        "Code",
+        "https://github.com/PukarPuri17/mini-scsu"
+      ]
+    ],
+    "image": {
+      "src": "img/mini-scsu.webp",
+      "width": 1600,
+      "height": 1000,
+      "alt": "The 3D campus in summer, seen from the south: brick halls, the planetarium dome, the 14-story Sherburne Hall and the Mississippi River curving along the right."
+    },
+    "case": {
+      "problem": "I had just graduated and wanted to try a new AI model on something I could judge for myself. I know this campus well, so I would notice every mistake.",
+      "goal": "A campus that people from St. Cloud State would recognize, that opens from a link with nothing to install, and that runs on an ordinary laptop.",
+      "architecture": [
+        "One page of JavaScript with three.js, served by GitHub Pages. No build step.",
+        "Building outlines, streets, parking lots, paths and the shoreline traced from OpenStreetMap.",
+        "About 1,000 trees placed from USGS aerial imagery.",
+        "Building looks modeled from university photos."
+      ],
+      "decisions": [
+        {
+          "title": "Real map data, not a guess",
+          "text": "The first layout lined the buildings up in neat rows. I knew that was wrong and asked for it to be rebuilt from a real map."
+        },
+        {
+          "title": "4K is a choice",
+          "text": "It stays off on integrated graphics, where it was too slow to use, and one button turns it on."
+        },
+        {
+          "title": "Say what is guessed",
+          "text": "The README lists what is traced from data and what is an estimate, and links to a form for corrections."
+        }
+      ],
+      "challenges": [
+        {
+          "title": "It crawled on my own laptop",
+          "text": "The first public version opened at 3.6 frames per second. It drew about 3.7 million triangles a frame and redrew every shadow every other frame. Simpler cars, trees, ground and windows, and shadows that redraw only when the view changes, brought it to 44."
+        }
+      ],
+      "results": [
+        {
+          "caption": "Frames per second on Intel Iris Xe graphics, 860 x 927 window",
+          "head": [
+            "Setting",
+            "Before",
+            "After"
+          ],
+          "rows": [
+            [
+              "As the page opens",
+              "3.6",
+              "44"
+            ],
+            [
+              "With 4K off",
+              "21.9",
+              "44"
+            ]
+          ]
+        }
+      ],
+      "limits": [
+        "Many doors, the backs of buildings and most heights are estimates, and some reference photos are from 2006 or older.",
+        "Measured on one laptop in one browser.",
+        "An unofficial fan project, not affiliated with the university."
+      ]
+    },
+    "sources": [
+      [
+        "README",
+        "https://github.com/PukarPuri17/mini-scsu#readme"
+      ]
+    ]
   }
 ]
